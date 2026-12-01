@@ -655,3 +655,9 @@ details p.leading-relaxed { font-size: 15px; }
 .to-top:focus-visible { outline: 3px solid #e79a63; outline-offset: 3px; }
 html.bk-open .to-top { opacity: 0; visibility: hidden; }
 @media (prefers-reduced-motion: reduce) { .to-top { transition: none; } }
+
+/* Hidden on request */
+.nl-badge,
+#nl-badge {
+  display: none !important;
+}
