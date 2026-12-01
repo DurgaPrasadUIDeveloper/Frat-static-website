@@ -114,7 +114,7 @@
     history.replaceState(null, '', location.pathname + location.search);
     window.addEventListener('load', () => setTimeout(() => {
       window.scrollTo(0, 0);
-      if (window.lenis) window.lenis.scrollTo(0, { immediate: true });
+      window.locomotiveScroll?.scrollTo(0, { immediate: true });
       focusForm();
     }, 1800));
   }

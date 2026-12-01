@@ -24,9 +24,9 @@
         <span class="brand-by">by Yoda Diagnostics</span>
       </a>
       <nav class="nav-pill hidden items-center gap-1 md:flex" aria-label="Main">${links('nav-link')}</nav>
-      <a href="${base}#book"
-         class="hidden rounded-full bg-brand-900 px-5 py-2.5 text-sm font-semibold text-white transition-colors duration-300 hover:bg-brand-600 md:inline-block">
+      <a href="${base}#book" class="btn btn--sm btn--desktop">
         Book home collection
+        <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10h12M11 5l5 5-5 5"/></svg>
       </a>
       <button id="menu-toggle" class="nav-pill grid h-11 w-11 place-items-center rounded-full text-brand-900 md:hidden" aria-label="Open menu" aria-expanded="false">
         <span class="text-xl leading-none">&#9776;</span>
@@ -34,7 +34,7 @@
     </div>
     <div id="mobile-menu" class="mx-auto hidden max-w-[1240px] pb-4 pt-2 md:hidden">
       <nav class="glass glass-strong flex flex-col gap-1 rounded-3xl p-3" aria-label="Mobile">${links('nav-link nav-link--block')}
-        <a href="${base}#book" class="mt-1 rounded-full bg-brand-900 px-5 py-3 text-center font-semibold text-white">Book home collection</a>
+        <a href="${base}#book" class="btn btn--block mt-1">Book home collection <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10h12M11 5l5 5-5 5"/></svg></a>
       </nav>
     </div>
   </header>`;
@@ -167,15 +167,28 @@
   document.getElementById('site-header').outerHTML = header;
   document.getElementById('site-footer').outerHTML = footer;
 
-  // Header state: transparent over the hero, frosted bar once the hero has scrolled away
+  // Back-to-top button: appears once the visitor has scrolled past the first screen.
+  // It is an in-page link to #top, so the same smooth scrolling as the nav links is used.
+  document.body.insertAdjacentHTML('beforeend',
+    '<a href="#top" class="to-top" aria-label="Back to top">' +
+    '<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 16V4M5 9l5-5 5 5"/></svg>' +
+    '</a>');
+  const toTopLink = document.querySelector('.to-top');
+  const syncToTop = () => toTopLink.classList.toggle('is-visible', window.scrollY > window.innerHeight * 0.6);
+  window.addEventListener('scroll', syncToTop, { passive: true });
+  window.addEventListener('resize', syncToTop);
+  syncToTop();
+
+  // Keep the homepage header wide while the hero is behind it.
   const bar = document.getElementById('site-header-bar');
   const hero = document.querySelector('[data-hero]');
   if (bar) {
     bar.dataset.tone = (hero && hero.dataset.hero) || 'light';
     bar.classList.toggle('site-header--landscape', !!document.querySelector('.hero-landscape'));
     const sync = () => {
-      const over = hero ? hero.getBoundingClientRect().bottom > 90 : false;
-      bar.dataset.over = String(over);
+      const over = !!hero && hero.getBoundingClientRect().bottom > 90;
+      const state = String(over);
+      if (bar.dataset.over !== state) bar.dataset.over = state;
     };
     sync();
     window.addEventListener('scroll', sync, { passive: true });
@@ -186,7 +199,7 @@
   const toTop = document.querySelector('[data-to-top]');
   if (toTop) {
     toTop.addEventListener('click', () => {
-      if (window.lenis) window.lenis.scrollTo(0);
+      if (window.locomotiveScroll) window.locomotiveScroll.scrollTo(0);
       else window.scrollTo({ top: 0, behavior: 'smooth' });
     });
   }

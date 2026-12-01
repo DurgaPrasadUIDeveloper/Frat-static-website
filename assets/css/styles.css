@@ -7,18 +7,6 @@
   line-gap-override: 10.7%;
   size-adjust: 93.4%;
 }
-/* Lenis smooth-scroll recommended overrides */
-html.lenis,
-html.lenis body {
-  height: auto;
-}
-.lenis.lenis-smooth {
-  scroll-behavior: auto !important;
-}
-.lenis.lenis-stopped {
-  overflow: hidden;
-}
-
 /* FAQ accordion */
 details > summary {
   list-style: none;
@@ -33,25 +21,6 @@ details[open] .chev {
 /* Keep anchored sections clear of the fixed header */
 section[id] {
   scroll-margin-top: 96px;
-}
-
-/* Larger, lighter typography for the FRAT introduction. */
-/* The FRAT intro label uses the shared eyebrow style; its words are split into spans by frat-reveal.js, so it stays a block. */
-#frat [data-frat-heading].eyebrow { display: block; }
-#frat [data-frat-heading].eyebrow::after { display: inline-block; margin-left: 14px; vertical-align: middle; }
-#frat [data-frat-text] {
-  font-size: clamp(24px, 2.5vw, 38px);
-  font-weight: 300;
-  line-height: 1.45;
-}
-#frat [data-frat-text] strong { font-weight: inherit; }
-#frat [data-frat-text] strong.font-semibold { font-weight: 400; }
-#frat .frat-consultation-image {
-  width: min(100%, 600px);
-  justify-self: center;
-}
-@media (min-width: 768px) and (max-width: 1023px) {
-  #frat [data-frat-text] { font-size: 28px; }
 }
 
 /* The reference puzzle is decorative and stays behind the hero content. */
@@ -560,3 +529,65 @@ details[data-faq], article.rounded-2xl { transition: border-color .3s ease, box-
 details[data-faq]:hover, article.rounded-2xl:hover { border-color: #d9c9ae; box-shadow: 0 18px 38px -22px rgba(43, 33, 24, .35); }
 
 #packages .pkg-head h3 { min-height: 2.5em; line-height: 1.25; }
+
+/* ---------- Buttons (shared) ----------
+   One button style for the whole site: flat #b03e10 pill, white text, soft shadow,
+   darker on hover and the arrow slides out. Use .btn on links and buttons;
+   .btn--sm is compact (header), .btn--block is full width, .btn--desktop hides it below 768px. */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  min-height: 54px;
+  padding: 0 28px;
+  border: 0;
+  border-radius: 999px;
+  background: #b03e10;
+  color: #fff;
+  font-size: 15.5px;
+  font-weight: 500;
+  line-height: 1.25;
+  text-align: center;
+  white-space: nowrap;
+  cursor: pointer;
+  box-shadow: 0 12px 22px -12px rgba(176, 62, 16, .7);
+  transition: background-color .25s, gap .25s;
+}
+.btn svg { flex: none; width: 19px; height: 19px; }
+.btn:hover { background: #96350e; gap: 15px; }
+.btn:focus-visible { outline: 3px solid #e79a63; outline-offset: 3px; }
+.btn:disabled { cursor: wait; opacity: .7; }
+.btn--sm { min-height: 42px; padding: 0 20px; gap: 10px; font-size: 14px; }
+.btn--sm svg { width: 17px; height: 17px; }
+.btn--sm:hover { gap: 12px; }
+.btn--block { display: flex; width: 100%; }
+.btn--desktop { display: none; }
+@media (min-width: 768px) { .btn--desktop { display: inline-flex; } }
+
+/* ---------- Back to top ---------- */
+.to-top {
+  position: fixed;
+  right: clamp(16px, 2vw, 32px);
+  bottom: clamp(16px, 2vw, 32px);
+  z-index: 45;
+  display: grid;
+  place-items: center;
+  width: 52px;
+  height: 52px;
+  border-radius: 50%;
+  background: #b03e10;
+  color: #fff;
+  box-shadow: 0 12px 22px -12px rgba(176, 62, 16, .7);
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(12px);
+  transition: opacity .25s, transform .25s, visibility .25s, background-color .25s;
+}
+.to-top svg { width: 20px; height: 20px; }
+.to-top.is-visible { opacity: 1; visibility: visible; transform: none; }
+.to-top:hover { background: #96350e; }
+.to-top.is-visible:hover { transform: translateY(-3px); }
+.to-top:focus-visible { outline: 3px solid #e79a63; outline-offset: 3px; }
+html.bk-open .to-top { opacity: 0; visibility: hidden; }
+@media (prefers-reduced-motion: reduce) { .to-top { transition: none; } }

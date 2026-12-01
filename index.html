@@ -35,20 +35,15 @@
       --font-sans: "Poppins", "Poppins Fallback", sans-serif;
     }
   </style>
-  <script>
-    if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
-      document.documentElement.classList.add('fx-ready');
-      setTimeout(function () { document.documentElement.classList.remove('fx-ready'); }, 4000);
-    }
-  </script>
+  <link rel="stylesheet" href="assets/vendor/locomotive-scroll.css" />
   <link rel="stylesheet" href="assets/css/styles.css" />
   <link rel="stylesheet" href="assets/css/hero-landscape.css" />
+  <link rel="stylesheet" href="assets/css/frat-about.css" />
   <link rel="stylesheet" href="assets/css/frat-evaluation.css" />
   <link rel="stylesheet" href="assets/css/home-pickup.css" />
   <link rel="stylesheet" href="assets/css/packages.css" />
   <link rel="stylesheet" href="assets/css/footer.css" />
   <style>
-    .fx-ready [data-fx] { opacity: 0; visibility: hidden; }
     .mascot-bob { animation: mascot-bob 4s ease-in-out infinite; }
     @keyframes mascot-bob { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-8px); } }
     @media (prefers-reduced-motion: reduce) { .mascot-bob { animation: none; } }
@@ -58,26 +53,19 @@
 
   <div id="site-header"></div>
 
-  <main>
-    <section id="top" data-hero="light" class="hero-poster hero-landscape">
-      <picture class="hero-landscape-media" aria-hidden="true">
-        <source media="(max-width: 899px)" srcset="assets/images/hero-sunlit-patio-mobile.webp" width="694" height="547" />
-        <img class="hero-landscape-photo" src="assets/images/hero-sunlit-patio.webp"
-             srcset="assets/images/hero-sunlit-patio-1200.webp 1200w, assets/images/hero-sunlit-patio.webp 1784w"
-             sizes="100vw" width="1784" height="882" fetchpriority="high" alt="" />
-      </picture>
-
+  <main class="home-section-flow">
+    <section id="top" data-hero="light" data-cinematic-hero class="hero-poster hero-landscape">
       <div class="hero-landscape-inner">
         <div class="hero-landscape-copy">
-          <p data-fx class="hero-landscape-eyebrow">Limited-time offer</p>
-          <h1 data-fx class="hero-landscape-title">Folate Receptor<br />Autoantibodies<br />(FRAT) Test</h1>
-          <p data-fx class="hero-landscape-description">Book a home sample collection with doorstep pickup.</p>
+          <p class="hero-landscape-eyebrow">Limited-time offer</p>
+          <h1 class="hero-landscape-title">Folate Receptor<br />Autoantibodies<br />(FRAT) Test</h1>
+          <p class="hero-landscape-description">Book a home sample collection with doorstep pickup.</p>
 
-          <div data-fx class="hero-price" aria-label="Offer price">
+          <div class="hero-price" aria-label="Offer price">
             <p class="hero-price-row">
-              <strong class="hero-price-now"><span class="sr-only">&#8377;12,999</span><span aria-hidden="true">&#8377;<span data-count="12999" class="hero-price-count">12,999</span></span></strong>
-              <span class="hero-price-was"><span class="sr-only">Original price </span><s data-strike>&#8377;25,000</s></span>
-              <span data-badge class="hero-price-save">Save 48%</span>
+              <strong class="hero-price-now"><span class="sr-only">&#8377;12,999</span><span aria-hidden="true">&#8377;<span class="hero-price-count">12,999</span></span></strong>
+              <span class="hero-price-was"><span class="sr-only">Original price </span><s>&#8377;25,000</s></span>
+              <span class="hero-price-save">Save 48%</span>
             </p>
             <ul class="hero-assure" aria-label="Why book with us">
               <li>
@@ -100,15 +88,28 @@
               <svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M5 10.5l3.2 3.2L15 6.8" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
               No fasting needed
             </p>
-            <a data-fx href="#frat" class="hero-landscape-perk hero-landscape-perk--ghost">
+            <a href="#frat" class="hero-landscape-perk hero-landscape-perk--ghost">
               What is the FRAT test?
               <svg class="perk-arrow" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 10h13M11.5 5l5 5-5 5"/></svg>
             </a>
           </div>
         </div>
 
+        <div class="hero-scene">
+          <div class="hero-scene-frame" aria-hidden="true">
+            <picture class="hero-landscape-media">
+              <img class="hero-landscape-photo" src="assets/images/frat-hero-poster.webp"
+                   srcset="assets/images/frat-hero-poster-640.webp 640w, assets/images/frat-hero-poster.webp 1280w"
+                   sizes="100vw"
+                   width="1280" height="720" fetchpriority="high" alt="" />
+            </picture>
+            <video class="hero-scene-video" data-hero-video data-src="assets/video/frat-hero-loop.mp4"
+                   muted loop playsinline preload="none" disablepictureinpicture></video>
+          </div>
+        </div>
+
         <!-- Booking form, shown directly in the hero (same fields as the popup) -->
-        <div id="hero-book" data-fx class="hero-booking" role="region" aria-labelledby="hb-title">
+        <div id="hero-book" class="hero-booking" role="region" aria-labelledby="hb-title">
           <div data-hb-view="form">
             <h2 id="hb-title" class="hb-title">Schedule your free home sample collection</h2>
             <p class="hb-note">*Prices are subject to change as per city.</p>
@@ -153,25 +154,20 @@
     </section>
 
     <!-- What is FRAT -->
-    <section id="frat" class="flex min-h-svh items-center bg-mint py-[clamp(64px,6vw+34px,120px)]">
-      <div class="wrap">
-        <div data-frat-intro class="grid items-start gap-10 md:grid-cols-2 md:gap-14 lg:gap-20">
-          <!-- Text: sits a little higher -->
-          <div class="md:-mt-4">
-            <h2 data-frat-heading class="eyebrow">What is the FRAT IgG test?</h2>
-            <p data-frat-text class="mt-4 text-[22px] font-normal leading-[1.4] text-black md:text-[26px] lg:text-[32px]">
-              The <strong class="font-normal text-black">FRAT test</strong> (also known as the <strong class="font-normal text-black">folate receptor autoantibody test</strong>)
-              helps assess conditions linked to impaired folate metabolism. It may be used in pregnancy care and developmental evaluations.
-              It is <strong class="font-semibold text-black">not a standalone test for autism</strong>.
-            </p>
-          </div>
-
-          <!-- Image: sits lower, revealed on scroll -->
-          <div data-frat-image class="frat-consultation-image overflow-hidden rounded-3xl shadow-xl md:mt-8">
-            <img data-frat-img src="assets/images/frat-consultation-square.webp" srcset="assets/images/frat-consultation-square-640.webp 640w, assets/images/frat-consultation-square.webp 1200w" sizes="(min-width: 1440px) 600px, (min-width: 1024px) calc(45.55vw - 40px), (min-width: 768px) calc(45.55vw - 28px), min(600px, calc(100vw - 40px))" width="1200" height="1200" alt="A pediatrician and a mother watch a young girl build with wooden blocks in a sunlit clinic." class="block h-auto w-full object-cover will-change-transform" loading="lazy" decoding="async" />
-          </div>
+    <section id="frat" class="frat-about" tabindex="-1" aria-labelledby="frat-about-title">
+      <div class="frat-about-grid" data-frat-intro>
+        <div class="frat-about-copy">
+          <h2 id="frat-about-title" class="frat-about-kicker"><span>What is the</span> <span>FRAT IgG test?</span></h2>
+          <p>The FRAT test (also known as the folate receptor autoantibody test) helps assess conditions linked to impaired folate metabolism. It may be used in pregnancy care and developmental evaluations.</p>
+          <p class="frat-about-notice">It is <strong>not a standalone test for autism.</strong></p>
         </div>
-
+        <div class="frat-about-photo">
+          <img src="assets/images/frat-consultation-cinematic.png"
+               srcset="assets/images/frat-consultation-cinematic.png 2172w"
+               sizes="(min-width: 1680px) 1680px, 100vw"
+               width="2172" height="724" alt="A pediatrician, a mother, and a girl build with wooden blocks in a bright sunlit clinic."
+               loading="lazy" decoding="async" />
+        </div>
       </div>
     </section>
 
@@ -193,12 +189,6 @@
                      width="900" height="900" alt="Clay illustration of a blood sample tube and a magnifying glass showing antibodies." loading="lazy" decoding="async" />
               </div>
               <h3 class="fe-step-text">Detect folate receptor autoantibodies in blood</h3>
-              <span class="fe-ico fe-ico--soft fe-ico--green">
-                <svg viewBox="0 0 32 32" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
-                  <path d="m9 13 4.5 5v10a2.5 2.5 0 0 0 5 0V18l4.5-5M11.5 10.5l4.5 5 4.5-5" />
-                  <path d="m8 15-5.5-7a2.6 2.6 0 0 1 4-3.3l5.7 7zM24 15l5.5-7a2.6 2.6 0 0 0-4-3.3l-5.7 7z" />
-                </svg>
-              </span>
             </li>
             <li class="frat-mechanism-step fe-step fe-step--orange">
               <div class="fe-step-media">
@@ -208,12 +198,6 @@
                      width="900" height="900" alt="Clay illustration of antibodies blocking a folate transport gateway beneath a brain." loading="lazy" decoding="async" />
               </div>
               <h3 class="fe-step-text">Assess the risk of impaired folate transport into cells</h3>
-              <span class="fe-ico fe-ico--soft fe-ico--orange">
-                <svg viewBox="0 0 32 32" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
-                  <path d="M9 2c0 7 14 7 14 14S9 23 9 30M23 2c0 7-14 7-14 14s14 7 14 14" />
-                  <path d="M11.2 6.2h9.6m-9.6 5.6h9.6m-9.6 8.4h9.6m-9.6 5.6h9.6" />
-                </svg>
-              </span>
             </li>
           </ol>
         </div>
@@ -347,7 +331,7 @@
           <article class="home-pickup-card home-pickup-card--booking">
             <h3>Safe and transparent</h3>
             <p>Trained phlebotomists, sealed FRAT test kits, secure app delivery, and clear pricing (no surprises).</p>
-            <a href="#book" class="home-pickup-button">Book home collection <span aria-hidden="true">&#8599;</span></a>
+            <a href="#book" class="btn home-pickup-button">Book home collection <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10h12M11 5l5 5-5 5"/></svg></a>
           </article>
         </div>
       </div>
@@ -393,7 +377,6 @@
           <!-- Featured package -->
           <article class="pk-card pk-card--feature">
             <span class="pk-badge"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" aria-hidden="true"><path d="M10 2.8l2.1 4.5 4.9.6-3.6 3.4.9 4.9L10 13.7l-4.3 2.5.9-4.9L3 7.9l4.9-.6z"/></svg>Most comprehensive</span>
-            <img class="pk-helix" src="assets/img/dna-helix.svg" alt="" aria-hidden="true" loading="lazy" decoding="async" />
             <div class="pk-feature-main">
               <header class="pk-head">
                 <span class="pk-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5a3 3 0 1 0-5.997.125 4 4 0 0 0-2.526 5.77 4 4 0 0 0 .556 6.588A4 4 0 1 0 12 18Z"/><path d="M12 5a3 3 0 1 1 5.997.125 4 4 0 0 1 2.526 5.77 4 4 0 0 1-.556 6.588A4 4 0 1 1 12 18Z"/><path d="M15 13a4.5 4.5 0 0 1-3-4 4.5 4.5 0 0 1-3 4"/><path d="M17.6 6.5a3 3 0 0 0 .4-1.4M6 5.1a3 3 0 0 0 .4 1.4M3.5 10.9a4 4 0 0 1 .6-.4M19.9 10.5a4 4 0 0 1 .6.4M6 18a4 4 0 0 1-2-.5M20 17.5a4 4 0 0 1-2 .5"/></svg></span>
@@ -498,8 +481,8 @@
           </details>
         </div>
         <div class="mx-auto mt-10 max-w-[860px] text-center" data-reveal>
-          <a href="faq.html" class="inline-flex items-center gap-2 rounded-full bg-brand-600 px-7 py-3 font-semibold text-white transition-colors duration-300 hover:bg-brand-800">
-            View all FAQs <span aria-hidden="true">&rarr;</span>
+          <a href="faq.html" class="btn">
+            View all FAQs <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10h12M11 5l5 5-5 5"/></svg>
           </a>
           <p class="mt-6 text-lg">Still have questions? Speak with a doctor before making decisions about testing or treatment.</p>
         </div>
@@ -511,12 +494,12 @@
 
   <script src="assets/vendor/gsap.min.js"></script>
   <script src="assets/vendor/ScrollTrigger.min.js"></script>
-  <script src="assets/vendor/lenis.min.js"></script>
+  <script src="assets/vendor/locomotive-scroll.min.js"></script>
   <script src="assets/js/layout.js"></script>
   <script src="assets/js/hero-form.js"></script>
   <script src="assets/js/booking-modal.js"></script>
   <script src="assets/js/hero.js"></script>
-  <script src="assets/js/hero-fx.js"></script>
+  <script src="assets/js/hero-cinematic.js"></script>
   <script src="assets/js/main.js"></script>
   <script src="assets/js/frat-reveal.js"></script>
   <script src="assets/js/video.js"></script>

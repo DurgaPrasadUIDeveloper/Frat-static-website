@@ -118,7 +118,7 @@
   function scrollToIndex(i) {
     const seg = (st.end - st.start) / (maxIndex + 1);
     const target = st.start + seg * i + seg / 2;
-    if (window.lenis) window.lenis.scrollTo(target, { duration: 1.1 });
+    if (window.locomotiveScroll) window.locomotiveScroll.scrollTo(target, { duration: 1.1 });
     else window.scrollTo({ top: target, behavior: 'smooth' });
   }
 

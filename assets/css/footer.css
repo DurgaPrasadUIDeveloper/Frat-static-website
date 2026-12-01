@@ -50,7 +50,7 @@ body > footer.ft {
   padding: 44px 56px;
   border-bottom: 1px solid rgba(0, 0, 0, .07);
 }
-.ft-cta-title { max-width: 620px; color: #2b2118; font-size: clamp(24px, 2.3vw, 34px); font-weight: 600; line-height: 1.2; letter-spacing: -.02em; }
+.ft-cta-title { max-width: 680px; color: #2b2118; font-size: clamp(26px, 2.6vw, 39px); font-weight: 500; line-height: 1.2; letter-spacing: -.02em; }
 .ft-cta-sub { margin-top: 10px; color: #6b6458; font-size: 16px; }
 .ft-btn {
   display: inline-flex;
@@ -59,16 +59,16 @@ body > footer.ft {
   min-height: 54px;
   padding: 0 28px;
   border-radius: 999px;
-  background: linear-gradient(180deg, #6b3e28, #4a2a1a);
+  background: #b03e10;
   color: #fff;
   font-size: 15.5px;
   font-weight: 500;
   white-space: nowrap;
-  box-shadow: 0 12px 22px -12px rgba(74, 42, 26, .7);
+  box-shadow: 0 12px 22px -12px rgba(176, 62, 16, .7);
   transition: background .25s, gap .25s;
 }
 .ft-btn svg { flex: none; width: 19px; height: 19px; }
-.ft-btn:hover { background: linear-gradient(180deg, #7d4a31, #5a331f); gap: 15px; }
+.ft-btn:hover { background: #96350e; gap: 15px; }
 .ft-btn:focus-visible, a.ft-link:focus-visible { outline: 3px solid #e79a63; outline-offset: 3px; }
 
 /* brand + columns */

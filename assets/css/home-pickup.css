@@ -60,11 +60,13 @@
 .home-pickup-card .home-pickup-availability {
   color: #b03e10;
   font-size: 16px;
+  font-weight: 400;
   letter-spacing: -.01em;
 }
 .home-pickup-availability span {
   display: block;
   margin-bottom: 4px;
+  font-weight: 300;
   font-size: clamp(56px, 5.4vw, 84px);
   line-height: 1;
   letter-spacing: -.06em;
@@ -88,30 +90,13 @@
   color: #fffdf8;
 }
 .home-pickup-card--booking > p { margin-top: 0; padding-top: 16px; color: #e8dcc7; }
-.home-pickup-button {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  gap: 16px;
-  min-height: 46px;
-  margin-top: 24px;
-  border-radius: 999px;
-  padding: 12px 20px;
-  background: #fffdf8;
-  color: #2b2118;
-  font-size: 13px;
-  font-weight: 500;
-  line-height: 1.4;
-  transition: background-color .2s;
-}
-.home-pickup-button:hover { background: #f2c04d; }
-.home-pickup-button:focus-visible { outline: 3px solid #f2c04d; outline-offset: 5px; }
+/* Look comes from the shared .btn style; this only places it inside the dark card. */
+.home-pickup-button { align-self: flex-start; margin-top: 24px; }
 @media (max-width: 899px) {
   .home-pickup-intro { grid-template-columns: 1fr; gap: 28px; }
   .home-pickup-copy h2 { max-width: 650px; }
   .home-pickup-cards { gap: 14px; }
   .home-pickup-card { padding: 22px; }
-  .home-pickup-button { padding-inline: 16px; gap: 8px; }
 }
 @media (max-width: 699px) {
   .home-pickup-cards { grid-template-columns: 1fr; gap: 16px; }

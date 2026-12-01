@@ -1,0 +1,85 @@
+<div id="yodaara-package-designs">
+<style>
+#yodaara-package-designs {color-scheme:light dark;font-family:Poppins,system-ui,sans-serif}
+#yodaara-package-designs .pk-stage {--paper:light-dark(#f8f2e9,#211b17);--panel:light-dark(#fffdf8,#2c241e);--ink:light-dark(#342419,#fff5e9);--muted:light-dark(#6b5241,#e2cdb9);--border:light-dark(#e8dac8,#624b3a);--accent:light-dark(#9a401f,#ffb395);--savings:light-dark(#f7e2d5,#583224);background:var(--paper);color:var(--ink);padding:clamp(16px,3.5vw,36px);border-radius:24px;min-height:815px;line-height:1.5;box-sizing:border-box}
+#yodaara-package-designs *{box-sizing:border-box;min-width:0}
+#yodaara-package-designs :is(h2,h3,p,ul){margin:0}
+#yodaara-package-designs .pk-header{margin-bottom:22px}
+#yodaara-package-designs .pk-header h2{font-size:clamp(25px,4.25vw,43px);line-height:1.12;letter-spacing:-.04em;font-weight:650;margin:6px 0 9px;text-wrap:balance}
+#yodaara-package-designs .pk-header p:last-child{color:var(--muted);font-size:.9rem}
+#yodaara-package-designs .pk-eyebrow,#yodaara-package-designs .pk-feature{color:var(--accent);font-size:.72rem;letter-spacing:.08em;text-transform:uppercase;font-weight:650}
+#yodaara-package-designs .pk-grid{display:grid;gap:12px}
+#yodaara-package-designs .pk-package{display:grid;background:var(--panel);border:1px solid var(--border);border-radius:20px;overflow:hidden}
+#yodaara-package-designs .pk-detail,#yodaara-package-designs .pk-cost{padding:clamp(13px,2.3vw,22px)}
+#yodaara-package-designs .pk-package h3{font-size:clamp(16px,2vw,22px);line-height:1.2;letter-spacing:-.025em;overflow-wrap:anywhere;font-weight:650;margin-bottom:10px}
+#yodaara-package-designs .pk-feature{margin-bottom:8px}
+#yodaara-package-designs .pk-description,#yodaara-package-designs .pk-includes{color:var(--muted);font-size:.86rem}
+#yodaara-package-designs .pk-includes>p{font-weight:600;margin-bottom:6px}
+#yodaara-package-designs .pk-includes ul{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:4px 12px;padding-left:16px}
+#yodaara-package-designs .pk-time{display:flex;align-items:baseline;flex-wrap:wrap;gap:4px;margin-top:13px;font-size:.76rem;color:var(--muted)}
+#yodaara-package-designs .pk-time :is(i,svg){width:13px;height:13px;flex:none;align-self:center}
+#yodaara-package-designs .pk-member{font-size:.74rem;color:var(--muted)}
+#yodaara-package-designs .pk-price{font-size:clamp(25px,3.35vw,37px);letter-spacing:-.045em;font-weight:700;line-height:1.12;white-space:nowrap;margin:3px 0 7px}
+#yodaara-package-designs .pk-saving{display:flex;flex-wrap:wrap;gap:4px 9px;align-items:center;color:var(--muted);font-size:.76rem}
+#yodaara-package-designs .pk-saving span{background:var(--savings);color:var(--accent);border-radius:6px;padding:2px 6px;font-weight:600}
+#yodaara-package-designs .pk-book,#yodaara-package-designs .pk-close{background:light-dark(#482e20,#f4dbc5);color:light-dark(#fff9ed,#302218);border:0;border-radius:999px;font:inherit;font-size:.82rem;font-weight:650;padding:9px 13px;min-height:40px;max-width:100%;margin-top:12px;cursor:inherit}
+#yodaara-package-designs .pk-book:hover,#yodaara-package-designs .pk-close:hover{background:light-dark(#7d3e26,#ffc8ac)}
+#yodaara-package-designs .pk-book span{margin-left:4px}
+#yodaara-package-designs .pk-spot .pk-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+#yodaara-package-designs .pk-spot .pk-package--feature{grid-column:1/-1;grid-template-columns:minmax(0,2.2fr) minmax(0,1fr);background:light-dark(#fff0df,#362519);border-color:light-dark(#dfa17b,#935633)}
+#yodaara-package-designs .pk-spot .pk-package--feature .pk-cost{display:grid;align-content:center;background:light-dark(#f8dfca,#482d20)}
+#yodaara-package-designs .pk-spot .pk-package:not(.pk-package--feature){grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);align-items:center}
+#yodaara-package-designs .pk-spot .pk-package:not(.pk-package--feature) .pk-cost{border-left:1px solid var(--border)}
+#yodaara-package-designs .pk-compare {--paper:light-dark(#edf1e7,#18241d);--panel:light-dark(#fafcf7,#233127);--ink:light-dark(#253b2d,#ebf4e9);--muted:light-dark(#42604b,#c6ddc8);--border:light-dark(#ceddcb,#47634e);--accent:light-dark(#355e40,#b4dfae);--savings:light-dark(#dfebd9,#384e3f)}
+#yodaara-package-designs .pk-compare .pk-grid{grid-template-columns:repeat(3,minmax(0,1fr))}
+#yodaara-package-designs .pk-compare .pk-package{grid-template-rows:auto 1fr;align-content:start;border-radius:16px}
+#yodaara-package-designs .pk-compare .pk-cost{grid-row:1;border-bottom:1px solid var(--border);background:light-dark(#f0f5ec,#2c4032)}
+#yodaara-package-designs .pk-compare .pk-package--feature .pk-cost{background:light-dark(#e0eadb,#354b3d)}
+#yodaara-package-designs .pk-compare .pk-member{color:var(--accent)}
+#yodaara-package-designs .pk-compare .pk-book{background:light-dark(#254a34,#b4dfae);color:light-dark(#fff,#19291d)}
+#yodaara-package-designs .pk-compare .pk-includes ul{grid-template-columns:1fr}
+#yodaara-package-designs .pk-directory {--paper:light-dark(#f6f1ec,#211c18);--panel:light-dark(#fffdf9,#2c251e)}
+#yodaara-package-designs .pk-directory .pk-grid{gap:0;border-block:1px solid var(--border)}
+#yodaara-package-designs .pk-directory .pk-package{grid-template-columns:minmax(0,2.15fr) minmax(0,1fr);align-items:center;border:0;border-radius:0;background:transparent}
+#yodaara-package-designs .pk-directory .pk-package+.pk-package{border-top:1px solid var(--border)}
+#yodaara-package-designs .pk-directory .pk-cost{width:100%}
+#yodaara-package-designs .pk-directory .pk-price{font-size:clamp(22px,3vw,33px)}
+#yodaara-package-designs .pk-directory .pk-detail,#yodaara-package-designs .pk-directory .pk-cost{padding-block:15px}
+#yodaara-package-designs dialog{border:1px solid light-dark(#e8dac8,#624b3a);border-radius:20px;background:light-dark(#fffdf8,#2c241e);color:light-dark(#342419,#fff5e9);padding:22px;width:min(400px,calc(100% - 30px))}
+#yodaara-package-designs dialog::backdrop{background:#27180b80}
+@media (min-width:701px) and (max-width:840px){ #yodaara-package-designs .pk-stage{min-height:850px} }
+@media(max-width:700px){
+#yodaara-package-designs .pk-stage{min-height:1040px}
+#yodaara-package-designs :is(.pk-spot,.pk-compare) .pk-grid{grid-template-columns:1fr}
+#yodaara-package-designs .pk-compare .pk-package{grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);grid-template-rows:auto}
+#yodaara-package-designs .pk-compare .pk-cost{grid-row:auto;border-bottom:0;border-left:1px solid var(--border)}
+}
+@media(max-width:430px){
+#yodaara-package-designs .pk-stage{min-height:1350px;padding:14px}
+#yodaara-package-designs :is(.pk-spot .pk-package,.pk-compare .pk-package,.pk-directory .pk-package){grid-template-columns:1fr}
+#yodaara-package-designs :is(.pk-spot .pk-package,.pk-compare .pk-package) .pk-cost{border-top:1px solid var(--border);border-left:0}
+#yodaara-package-designs .pk-directory .pk-cost{padding-top:2px}
+}
+@media(max-width:350px){ #yodaara-package-designs .pk-stage{min-height:1420px} }
+</style>
+<div class="viz-carousel viz-dotted-background" aria-label="Health package section designs">
+<section data-variant="Featured Spotlight" aria-label="Featured Spotlight packages design"><div class="pk-stage pk-spot"><header class="pk-header"><p class="pk-eyebrow">Mr. Yoda’s Club</p><h2>Mr. Yoda Popular Health Packages</h2><p>Member prices shown for Mr. Yoda’s Club: 10% off, up to ₹1,000.</p></header><div class="pk-grid"><article class="pk-package pk-package--feature"><div class="pk-detail"><p class="pk-feature">Most comprehensive</p><h3>Autism / Neuropsychiatric Panel – Advanced</h3><div class="pk-includes"><p>What’s inside</p><ul><li>Homocysteine</li><li>NBS-49 Disorders</li><li>Folate receptor antibodies (FRAT)</li><li>CBP (Complete Blood Picture)</li><li>Guanidinoacetate &amp; Creatine (Urine)</li><li>MTHFR</li><li>RBC Folate</li><li>Active B12</li></ul></div><p class="pk-time"><i data-lucide="clock-3" aria-hidden="true"></i>Reports within <strong>3–5 Weeks</strong></p></div><div class="pk-cost"><p class="pk-member">Club member price</p><p class="pk-price">₹25,999</p><p class="pk-saving"><s>₹26,999</s><span>Save ₹1,000</span></p><button type="button" class="pk-book" data-package="0">Book this package <span aria-hidden="true">→</span></button></div></article><article class="pk-package"><div class="pk-detail"><h3>RBC Folate</h3><p class="pk-description">Evaluates folate stored in red blood cells, indicating long-term status.</p><p class="pk-time"><i data-lucide="clock-3" aria-hidden="true"></i>Reports within <strong>2–4 Days</strong></p></div><div class="pk-cost"><p class="pk-member">Club member price</p><p class="pk-price">₹2,700</p><p class="pk-saving"><s>₹3,000</s><span>Save ₹300</span></p><button type="button" class="pk-book" data-package="1">Book this package <span aria-hidden="true">→</span></button></div></article><article class="pk-package"><div class="pk-detail"><h3>Vitamin B12 Active; Holotranscobalamin</h3><p class="pk-description">Holotranscobalamin is the active form of vitamin B12, necessary for red blood cell production and nerve function. Low levels can indicate B12 deficiency.</p><p class="pk-time"><i data-lucide="clock-3" aria-hidden="true"></i>Reports within <strong>Same Day</strong></p></div><div class="pk-cost"><p class="pk-member">Club member price</p><p class="pk-price">₹1,800</p><p class="pk-saving"><s>₹2,000</s><span>Save ₹200</span></p><button type="button" class="pk-book" data-package="2">Book this package <span aria-hidden="true">→</span></button></div></article></div></div></section>
+<section data-variant="Three-Card Comparison" aria-label="Three-Card Comparison packages design" hidden><div class="pk-stage pk-compare"><header class="pk-header"><p class="pk-eyebrow">Mr. Yoda’s Club</p><h2>Mr. Yoda Popular Health Packages</h2><p>Member prices shown for Mr. Yoda’s Club: 10% off, up to ₹1,000.</p></header><div class="pk-grid"><article class="pk-package pk-package--feature"><div class="pk-detail"><p class="pk-feature">Most comprehensive</p><h3>Autism / Neuropsychiatric Panel – Advanced</h3><div class="pk-includes"><p>What’s inside</p><ul><li>Homocysteine</li><li>NBS-49 Disorders</li><li>Folate receptor antibodies (FRAT)</li><li>CBP (Complete Blood Picture)</li><li>Guanidinoacetate &amp; Creatine (Urine)</li><li>MTHFR</li><li>RBC Folate</li><li>Active B12</li></ul></div><p class="pk-time"><i data-lucide="clock-3" aria-hidden="true"></i>Reports within <strong>3–5 Weeks</strong></p></div><div class="pk-cost"><p class="pk-member">Club member price</p><p class="pk-price">₹25,999</p><p class="pk-saving"><s>₹26,999</s><span>Save ₹1,000</span></p><button type="button" class="pk-book" data-package="0">Book this package <span aria-hidden="true">→</span></button></div></article><article class="pk-package"><div class="pk-detail"><h3>RBC Folate</h3><p class="pk-description">Evaluates folate stored in red blood cells, indicating long-term status.</p><p class="pk-time"><i data-lucide="clock-3" aria-hidden="true"></i>Reports within <strong>2–4 Days</strong></p></div><div class="pk-cost"><p class="pk-member">Club member price</p><p class="pk-price">₹2,700</p><p class="pk-saving"><s>₹3,000</s><span>Save ₹300</span></p><button type="button" class="pk-book" data-package="1">Book this package <span aria-hidden="true">→</span></button></div></article><article class="pk-package"><div class="pk-detail"><h3>Vitamin B12 Active; Holotranscobalamin</h3><p class="pk-description">Holotranscobalamin is the active form of vitamin B12, necessary for red blood cell production and nerve function. Low levels can indicate B12 deficiency.</p><p class="pk-time"><i data-lucide="clock-3" aria-hidden="true"></i>Reports within <strong>Same Day</strong></p></div><div class="pk-cost"><p class="pk-member">Club member price</p><p class="pk-price">₹1,800</p><p class="pk-saving"><s>₹2,000</s><span>Save ₹200</span></p><button type="button" class="pk-book" data-package="2">Book this package <span aria-hidden="true">→</span></button></div></article></div></div></section>
+<section data-variant="Package Directory" aria-label="Package Directory packages design" hidden><div class="pk-stage pk-directory"><header class="pk-header"><p class="pk-eyebrow">Mr. Yoda’s Club</p><h2>Mr. Yoda Popular Health Packages</h2><p>Member prices shown for Mr. Yoda’s Club: 10% off, up to ₹1,000.</p></header><div class="pk-grid"><article class="pk-package pk-package--feature"><div class="pk-detail"><p class="pk-feature">Most comprehensive</p><h3>Autism / Neuropsychiatric Panel – Advanced</h3><div class="pk-includes"><p>What’s inside</p><ul><li>Homocysteine</li><li>NBS-49 Disorders</li><li>Folate receptor antibodies (FRAT)</li><li>CBP (Complete Blood Picture)</li><li>Guanidinoacetate &amp; Creatine (Urine)</li><li>MTHFR</li><li>RBC Folate</li><li>Active B12</li></ul></div><p class="pk-time"><i data-lucide="clock-3" aria-hidden="true"></i>Reports within <strong>3–5 Weeks</strong></p></div><div class="pk-cost"><p class="pk-member">Club member price</p><p class="pk-price">₹25,999</p><p class="pk-saving"><s>₹26,999</s><span>Save ₹1,000</span></p><button type="button" class="pk-book" data-package="0">Book this package <span aria-hidden="true">→</span></button></div></article><article class="pk-package"><div class="pk-detail"><h3>RBC Folate</h3><p class="pk-description">Evaluates folate stored in red blood cells, indicating long-term status.</p><p class="pk-time"><i data-lucide="clock-3" aria-hidden="true"></i>Reports within <strong>2–4 Days</strong></p></div><div class="pk-cost"><p class="pk-member">Club member price</p><p class="pk-price">₹2,700</p><p class="pk-saving"><s>₹3,000</s><span>Save ₹300</span></p><button type="button" class="pk-book" data-package="1">Book this package <span aria-hidden="true">→</span></button></div></article><article class="pk-package"><div class="pk-detail"><h3>Vitamin B12 Active; Holotranscobalamin</h3><p class="pk-description">Holotranscobalamin is the active form of vitamin B12, necessary for red blood cell production and nerve function. Low levels can indicate B12 deficiency.</p><p class="pk-time"><i data-lucide="clock-3" aria-hidden="true"></i>Reports within <strong>Same Day</strong></p></div><div class="pk-cost"><p class="pk-member">Club member price</p><p class="pk-price">₹1,800</p><p class="pk-saving"><s>₹2,000</s><span>Save ₹200</span></p><button type="button" class="pk-book" data-package="2">Book this package <span aria-hidden="true">→</span></button></div></article></div></div></section>
+</div>
+<dialog aria-labelledby="yoda-package-preview-title"><h3 id="yoda-package-preview-title">Booking preview</h3><p class="pk-selected-name"></p><p class="pk-selected-price"></p><button type="button" class="pk-close">Close</button></dialog>
+<script>
+(() => {
+  const root = document.getElementById('yodaara-package-designs');
+  const packages = [{"title":"Autism / Neuropsychiatric Panel – Advanced","price":"25,999"},{"title":"RBC Folate","price":"2,700"},{"title":"Vitamin B12 Active; Holotranscobalamin","price":"1,800"}];
+  const dialog = root.querySelector('dialog');
+  dialog.querySelector('.pk-close').addEventListener('click', () => dialog.close());
+  root.querySelectorAll('[data-package]').forEach(button => button.addEventListener('click', () => {
+    const pkg = packages[Number(button.dataset.package)];
+    dialog.querySelector('.pk-selected-name').textContent = pkg.title;
+    dialog.querySelector('.pk-selected-price').textContent = 'Club member price ₹' + pkg.price;
+    dialog.showModal();
+  }));
+})();
+</script>
+</div>

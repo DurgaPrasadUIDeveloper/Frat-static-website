@@ -61,7 +61,7 @@
                 <p class="bk-err" data-err="consent" hidden></p>
               </div>
               <button type="submit" data-bk-submit
-                      class="w-full rounded-full bg-brand-600 px-6 py-3.5 font-semibold text-white transition-colors duration-300 hover:bg-brand-800 disabled:cursor-wait disabled:opacity-70">Submit</button>
+                      class="btn btn--block">Submit</button>
             </form>
           </div>
 
@@ -72,7 +72,7 @@
             </svg>
             <h2 class="mt-5 text-2xl font-bold text-brand-900">Thank you!</h2>
             <p class="mx-auto mt-2 max-w-sm leading-relaxed">We will contact you shortly to confirm your home sample pickup.</p>
-            <button type="button" data-bk-close class="mt-7 rounded-full bg-brand-600 px-8 py-3 font-semibold text-white transition-colors duration-300 hover:bg-brand-800">Close</button>
+            <button type="button" data-bk-close class="btn mt-7">Close</button>
           </div>
         </div>
       </div>
@@ -91,17 +91,17 @@
   let busy = false;
   let lastTrigger = null;
 
-  /* ---------- Scroll lock (Lenis aware) ---------- */
+  /* ---------- Scroll lock ---------- */
   function lockScroll() {
     const sbw = window.innerWidth - document.documentElement.clientWidth;
     document.documentElement.style.setProperty('--bk-sbw', sbw + 'px');
     document.documentElement.classList.add('bk-open');
-    if (window.lenis) window.lenis.stop();
+    window.locomotiveScroll?.stop();
   }
   function unlockScroll() {
     document.documentElement.classList.remove('bk-open');
     document.documentElement.style.removeProperty('--bk-sbw');
-    if (window.lenis) window.lenis.start();
+    window.locomotiveScroll?.start();
   }
 
   /* ---------- Open / close ---------- */

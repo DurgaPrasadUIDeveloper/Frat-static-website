@@ -55,8 +55,32 @@ while ($listener.IsListening) {
       $bytes = [IO.File]::ReadAllBytes($full)
       $ctx.Response.ContentType = $type
       $ctx.Response.Headers.Add('Cache-Control', 'no-cache')
-      $ctx.Response.ContentLength64 = $bytes.Length
-      $ctx.Response.OutputStream.Write($bytes, 0, $bytes.Length)
+      $start = 0
+      $end = $bytes.Length - 1
+      if ($type.StartsWith('video/')) {
+        $ctx.Response.Headers.Add('Accept-Ranges', 'bytes')
+        $range = $ctx.Request.Headers['Range']
+        if ($range -match '^bytes=(?:(\d{1,18})-(\d{0,18})|-(\d{1,18}))$') {
+          if ($Matches[3]) {
+            $start = [Math]::Max(0, $bytes.Length - [long]$Matches[3])
+          } else {
+            $start = [long]$Matches[1]
+            if ($Matches[2]) { $end = [Math]::Min([long]$Matches[2], $end) }
+          }
+          if ($start -gt $end) {
+            $ctx.Response.StatusCode = 416
+            $ctx.Response.Headers.Add('Content-Range', "bytes */$($bytes.Length)")
+            continue
+          }
+          $ctx.Response.StatusCode = 206
+          $ctx.Response.Headers.Add('Content-Range', "bytes $start-$end/$($bytes.Length)")
+        }
+      }
+      $count = $end - $start + 1
+      $ctx.Response.ContentLength64 = $count
+      if ($ctx.Request.HttpMethod -ne 'HEAD') {
+        $ctx.Response.OutputStream.Write($bytes, $start, $count)
+      }
     }
   } catch {
     # a browser cancelled a request - ignore and keep serving

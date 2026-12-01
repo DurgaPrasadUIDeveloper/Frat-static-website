@@ -1,5 +1,5 @@
 /*
- * Scroll motion layer (GSAP + ScrollTrigger, scrolled by Lenis from main.js).
+ * Scroll motion layer (GSAP + ScrollTrigger, scrolled by Locomotive Scroll).
  * It only animates transform / opacity / clip-path, so nothing in the layout moves.
  *
  *   1. Section headings: words rise out of a mask
@@ -7,8 +7,7 @@
  *   3. Images: wipe open with a slow zoom-out (soft fade for images that carry a shadow)
  *   4. Cards: staggered entrance, with the number badges popping in
  *   5. Video frame: scales up as it scrolls into view
- *   6. Hero: copy and stats drift away as you scroll past, photo settles in
- *   7. FAQ answers: open and close smoothly
+ *   6. FAQ answers: open and close smoothly
  *
  * Skipped completely for visitors who prefer reduced motion.
  */
@@ -52,7 +51,7 @@
 
   const headings = document.querySelectorAll('main h2, #frat-evaluation-title');
   headings.forEach((h) => {
-    if (inHero(h) || h.closest('[data-frat-intro]') || h.hasAttribute('data-frat-heading')) return;
+    if (inHero(h) || h.closest('[data-frat-intro]')) return;
     if (h.closest('.pkg-head, .home-pickup-card')) return;
     h.setAttribute('aria-label', h.textContent.replace(/\s+/g, ' ').trim());
     const words = splitWords(h);
@@ -80,7 +79,7 @@
 
   /* 3. Image reveal */
   document.querySelectorAll('main img').forEach((img) => {
-    if (inHero(img) || img.closest('[data-frat-image]') || img.hasAttribute('data-frat-img')) return;
+    if (inHero(img) || img.closest('[data-frat-intro]')) return;
     if (img.classList.contains('yt-thumb')) return;
     const r = img.getBoundingClientRect();
     if (r.width < 120 || r.height < 80) return;
@@ -127,21 +126,7 @@
       { scale: 1, ease: 'none', scrollTrigger: { trigger: frame, start: 'top 98%', end: 'top 45%', scrub: 0.6 } });
   });
 
-  /* 6. Hero: photo settles, copy drifts away on scroll */
-  (function hero() {
-    const sec = document.getElementById('top');
-    if (!sec) return;
-    const photo = sec.querySelector('.hero-landscape-photo');
-    if (photo) gsap.fromTo(photo, { scale: 1.12, transformOrigin: '50% 50%' }, { scale: 1, duration: 2.4, ease: 'power2.out', clearProps: 'transform' });
-    const out = { ease: 'none', scrollTrigger: { trigger: sec, start: 'top top', end: 'bottom 20%', scrub: true } };
-    const copy = sec.querySelector('.hero-landscape-copy');
-    if (copy) gsap.to(copy, Object.assign({ yPercent: -6, opacity: 0.2 }, out));
-    sec.querySelectorAll('.hero-landscape-stat').forEach((s, i) => {
-      gsap.to(s, Object.assign({ y: i ? -50 : -80, opacity: 0.1 }, out));
-    });
-  })();
-
-  /* 7. FAQ: smooth open / close */
+  /* 6. FAQ: smooth open / close */
   document.querySelectorAll('details[data-faq]').forEach((d) => {
     const summary = d.querySelector('summary');
     if (!summary) return;
@@ -166,6 +151,23 @@
       }
     });
   });
+
+  if (document.querySelector('[data-cinematic-hero]')) {
+    gsap.matchMedia().add('(prefers-reduced-motion: no-preference)', () => {
+      gsap.utils.toArray('main > section[id]:not(#top)').forEach((section) => {
+        gsap.fromTo(section, { scale: 0.7, transformOrigin: '50% 0%' }, {
+          scale: 1,
+          ease: 'sine.out',
+          scrollTrigger: {
+            trigger: section,
+            start: 'top bottom',
+            end: 'top 38%',
+            scrub: 0.32,
+          },
+        });
+      });
+    });
+  }
 
   /* Late-loading images and fonts move trigger points: recalculate */
   const refresh = () => ScrollTrigger.refresh();

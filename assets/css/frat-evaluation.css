@@ -39,7 +39,7 @@
   color: var(--fe-ink);
   font-size: clamp(30px, 3.4vw, 48px);
   line-height: 1.14;
-  font-weight: 600;
+  font-weight: 500;
   letter-spacing: -.03em;
   text-wrap: balance;
 }
@@ -64,7 +64,7 @@
 }
 .fe-step {
   display: grid;
-  grid-template-columns: minmax(100px, 34%) minmax(0, 1fr) auto;
+  grid-template-columns: minmax(100px, 34%) minmax(0, 1fr);
   align-items: center;
   gap: clamp(8px, 1vw, 16px);
   min-width: 0;
@@ -104,7 +104,6 @@
   text-wrap: initial;
   max-width: none;
 }
-.fe-step .fe-ico { align-self: start; margin-block-start: clamp(22px, 2.5vw, 34px); }
 
 /* ---- Round icons ---- */
 .fe-ico {
@@ -116,10 +115,6 @@
   border-radius: 50%;
 }
 .fe-ico svg { width: 56%; height: 56%; stroke-width: 1.9; }
-.fe-ico--soft { width: 54px; height: 54px; }
-.fe-ico--soft svg { width: 68%; height: 68%; stroke-width: 2; }
-.fe-ico--soft.fe-ico--green { background: #e0e9d4; color: #438b53; }
-.fe-ico--soft.fe-ico--orange { background: #fbd8c5; color: #d5532d; }
 .fe-ico--solid { box-shadow: 0 6px 14px -6px rgba(0, 0, 0, .35); color: #fff; }
 .fe-ico--solid.fe-ico--rose { background: linear-gradient(145deg, #ee8a68, #d9603f); }
 .fe-ico--solid.fe-ico--green { background: linear-gradient(145deg, #6fae7e, #4a8f5e); }
@@ -218,7 +213,7 @@
   .fe-card:nth-child(5) { grid-column: 1 / -1; width: calc(50% - 7px); justify-self: center; }
 }
 @media (max-width: 519px) {
-  .fe-step { grid-template-columns: minmax(96px, 36%) minmax(0, 1fr) auto; border-radius: 22px; }
+  .fe-step { grid-template-columns: minmax(96px, 36%) minmax(0, 1fr); border-radius: 22px; }
   .fe-ico { width: 44px; height: 44px; }
   .frat-evaluation-grid { grid-template-columns: 1fr; gap: 16px; }
   .fe-card:nth-child(5) { width: auto; grid-column: auto; }

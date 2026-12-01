@@ -21,6 +21,7 @@
       --font-sans: "Barlow Semi Condensed", sans-serif;
     }
   </style>
+  <link rel="stylesheet" href="assets/vendor/locomotive-scroll.css" />
   <link rel="stylesheet" href="assets/css/styles.css" />
 </head>
 <body class="bg-white font-sans text-slate-700 antialiased">
@@ -34,7 +35,7 @@
         <div>
           <h1 data-hero-in class="text-4xl font-extrabold leading-tight text-brand-900 md:text-5xl">Your home sample pickup, made simple</h1>
           <p data-hero-in class="mt-5 text-lg leading-relaxed">Book a home sample collection for your FRAT test and skip the lab visit.</p>
-          <a data-hero-in href="#book" class="mt-8 inline-block rounded-full bg-brand-600 px-7 py-3 font-semibold text-white transition hover:bg-brand-800">Book now</a>
+          <a data-hero-in href="#book" class="btn mt-8">Book now <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10h12M11 5l5 5-5 5"/></svg></a>
         </div>
         <div data-hero-in>
           <img src="assets/images/pediatric-home-collection-photo.webp" srcset="assets/images/pediatric-home-collection-photo-640.webp 640w, assets/images/pediatric-home-collection-photo.webp 1280w" sizes="(min-width: 768px) 540px, calc(100vw - 40px)" width="1280" height="853" alt="AI-generated photo of a pediatric phlebotomist preparing a home sample collection kit beside a child and her mother." class="care-image" fetchpriority="high" decoding="async" />
@@ -95,7 +96,7 @@
               <span>You hereby affirm &amp; authorise Mr. Yoda to process personal data as per Privacy Policy.</span>
             </label>
 
-            <button type="submit" class="w-full rounded-full bg-brand-600 px-6 py-3.5 font-semibold text-white transition hover:bg-brand-800">Submit</button>
+            <button type="submit" class="btn btn--block">Submit</button>
             <p data-msg class="text-center text-sm font-medium text-brand-600" aria-live="polite"></p>
           </form>
         </div>
@@ -107,7 +108,7 @@
 
   <script src="assets/vendor/gsap.min.js"></script>
   <script src="assets/vendor/ScrollTrigger.min.js"></script>
-  <script src="assets/vendor/lenis.min.js"></script>
+  <script src="assets/vendor/locomotive-scroll.min.js"></script>
   <script src="assets/js/layout.js"></script>
   <script src="assets/js/main.js"></script>
 </body>
