@@ -9,7 +9,7 @@
   const root = document.documentElement;
   const panel = drawer.querySelector('.pk-drawer-panel');
   const slot = (name) => drawer.querySelector('[data-slot="' + name + '"]');
-  const slots = { icon: slot('icon'), title: slot('title'), main: slot('main'), buy: slot('buy') };
+  const slots = { title: slot('title'), main: slot('main'), buy: slot('buy') };
   const closeBtn = drawer.querySelector('.pk-drawer-close');
 
   let isOpen = false;
@@ -37,8 +37,6 @@
     const main = frag.querySelector('.pk-d-main');
     const buy = frag.querySelector('.pk-d-buy');
     const title = card.querySelector('.pk-card-title');
-    const icon = frag.querySelector('.pk-d-icon');
-    slots.icon.replaceChildren(...(icon ? Array.from(icon.childNodes) : []));
     drawer.dataset.tone = card.dataset.tone || 'purple';
     slots.title.textContent = title ? title.textContent.trim() : '';
     slots.main.replaceChildren(...(main ? Array.from(main.childNodes) : []));
