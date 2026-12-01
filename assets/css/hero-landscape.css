@@ -1,6 +1,6 @@
 /* Homepage hero */
 .hero-landscape.hero-poster {
-  --hero-cream: #faf6ef;
+  --hero-cream: #faf5ec;
   --hero-ink: #303821;
   --hero-olive: #667815;
   --hero-rust: #a94429;
@@ -36,7 +36,7 @@
   content: '';
   position: absolute;
   inset: 0 70% 0 0;
-  background: linear-gradient(to right, #faf6efa8 var(--hero-glass-hold), transparent);
+  background: linear-gradient(to right, #faf5eca8 var(--hero-glass-hold), transparent);
 }
 .hero-landscape-media,
 .hero-scene-video {
@@ -83,7 +83,7 @@
   align-items: center;
   gap: 14px;
   color: var(--hero-rust);
-  font-size: clamp(12px, .95vw, 14px);
+  font-size: clamp(11.5px, .9vw, 13px);
   font-weight: 600;
   line-height: 1.2;
   letter-spacing: .1em;
@@ -108,7 +108,7 @@ h1.hero-landscape-title {
 .hero-landscape-description {
   margin-top: 22px;
   color: #494741;
-  font-size: clamp(14px, 1.24vw, 21px);
+  font-size: clamp(14px, .9vw, 17px);
   line-height: 1.55;
 }
 
@@ -138,7 +138,7 @@ h1.hero-landscape-title {
 }
 .hero-price-count { font-variant-numeric: tabular-nums; }
 .hero-price-was {
-  font-size: clamp(14px, 1.37vw, 23px);
+  font-size: clamp(12px, .84vw, 16px);
   font-weight: 500;
   white-space: nowrap;
 }
@@ -152,7 +152,7 @@ h1.hero-landscape-title {
   padding: 8px clamp(9px, 1.05vw, 18px);
   background: #6a7c14;
   color: #fff;
-  font-size: clamp(11px, .95vw, 16px);
+  font-size: clamp(11px, .73vw, 14px);
   font-weight: 600;
   white-space: nowrap;
 }
@@ -174,7 +174,7 @@ h1.hero-landscape-title {
   min-width: 0;
   gap: 7px;
   color: var(--hero-ink);
-  font-size: clamp(11px, .8vw, 14.5px);
+  font-size: clamp(11px, .73vw, 14px);
   font-weight: 500;
   line-height: 1.25;
 }
@@ -200,15 +200,17 @@ h1.hero-landscape-title {
   border-radius: 999px;
   background: #fffdf6d9;
   color: var(--hero-ink);
-  font-size: clamp(12px, .95vw, 16px);
+  font-size: clamp(12px, .75vw, 14.4px);
   font-weight: 500;
   line-height: 1.25;
 }
 a.hero-landscape-perk:hover { background: #f2f3df; }
-a.hero-landscape-perk--ghost:hover { background: #96350e; }
-.hero-landscape-perk--ghost { gap: 12px; padding-inline: clamp(14px, 1.6vw, 24px); border-color: transparent; background: #b03e10; color: #fff; box-shadow: 0 12px 22px -12px rgba(176, 62, 16, .7); }
-.hero-landscape-perk svg.perk-arrow { width: 18px; height: 18px; padding: 0; border-radius: 0; background: none; color: #fff; transition: transform .25s; }
-.hero-landscape-perk--ghost:hover svg.perk-arrow { transform: translateX(3px); }
+/* "What is the FRAT test?": cream pill (shared light button look); the rainbow hover comes from styles.css. */
+.hero-landscape-perk--ghost,
+a.hero-landscape-perk--ghost:hover { border-color: transparent; background: #faf5ec; color: #2b2118; }
+a.hero-landscape-perk--ghost:hover { background: #fffdf8; }
+.hero-landscape-perk--ghost { position: relative; gap: 10px; padding-inline: clamp(14px, 1.6vw, 24px); box-shadow: 0 14px 34px -18px rgba(43, 33, 24, .5); cursor: pointer; transition: color .3s cubic-bezier(0, 0, .2, 1), background-color .3s cubic-bezier(0, 0, .2, 1), translate .3s cubic-bezier(0, 0, .2, 1); }
+.hero-landscape-perk svg.perk-arrow { width: 18px; height: 18px; padding: 0; border-radius: 0; background: none; color: currentColor; }
 .hero-landscape-perk svg {
   flex: none;
   width: 30px;
@@ -242,7 +244,7 @@ h2.hb-title {
   line-height: 1.15;
   letter-spacing: -.03em;
 }
-.hb-note { margin-top: 9px; font-size: 12.5px; }
+.hb-note { margin-top: 9px; font-size: 12px; }
 .hb-form { display: grid; gap: 12px; margin-top: 19px; }
 .hb-field label {
   display: block;
@@ -273,25 +275,18 @@ h2.hb-title {
   border-color: #b3261e;
   box-shadow: 0 0 0 3px #f9dedc;
 }
-.hb-err { margin-top: 5px; color: #b3261e; font-size: 12.5px; font-weight: 500; }
-.hb-check { display: flex; align-items: flex-start; gap: 10px; font-size: 12.5px; line-height: 1.5; cursor: pointer; }
+.hb-err { margin-top: 5px; color: #b3261e; font-size: 12px; font-weight: 500; }
+.hb-check { display: flex; align-items: flex-start; gap: 10px; font-size: 12px; line-height: 1.5; cursor: pointer; }
 .hb-check input { flex: none; width: 16px; height: 16px; margin-top: 2px; accent-color: var(--hero-rust); }
 .hb-submit {
   width: 100%;
   min-height: 51px;
   margin-top: 11px;
-  border: 0;
   border-radius: 999px;
-  background: #b03e10;
-  color: #fff;
   font: inherit;
-  font-size: 18px;
+  font-size: 14.4px;
   font-weight: 500;
-  cursor: pointer;
-  box-shadow: 0 12px 22px -12px rgba(176, 62, 16, .7);
-  transition: background-color .25s;
 }
-.hb-submit:hover { background: #96350e; }
 .hb-submit:disabled { cursor: wait; opacity: .7; }
 .hb-done { padding-block: 26px 20px; text-align: center; outline: none; }
 .hb-done svg { margin-inline: auto; }
@@ -300,18 +295,11 @@ h2.hb-title {
 .hb-again {
   margin-top: 20px;
   padding: 12px 26px;
-  border: 0;
   border-radius: 999px;
-  background: #b03e10;
-  color: #fff;
   font: inherit;
-  font-size: 14px;
+  font-size: 14.4px;
   font-weight: 500;
-  cursor: pointer;
-  box-shadow: 0 12px 22px -12px rgba(176, 62, 16, .7);
-  transition: background-color .25s;
 }
-.hb-again:hover { background: #96350e; }
 .hero-booking [hidden] { display: none !important; }
 
 /* Keep the shared pill styling and narrow only the homepage header after the hero. */
@@ -337,14 +325,12 @@ h2.hb-title {
 @media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
   .hero-landscape .hero-price { transition: transform .25s, box-shadow .25s; }
   .hero-landscape .hero-price:hover { transform: translateY(-2px); box-shadow: 0 9px 22px #474b2321; }
-  a.hero-landscape-perk { transition: background-color .25s, border-color .25s; }
+  a.hero-landscape-perk:not(.hero-landscape-perk--ghost) { transition: background-color .25s, border-color .25s; }
 }
 @media (prefers-reduced-motion: reduce) {
   .site-header--landscape .site-pill,
-  .hero-landscape-perk svg.perk-arrow,
   .hb-field input,
   .hb-submit { transition: none; }
-  .hero-landscape-perk--ghost:hover svg.perk-arrow { transform: none; }
 }
 /* Narrow desktop / tablet landscape (1024-1299px): the middle column only holds the
    background photo, so give the copy column the width the price row needs. It matches
@@ -366,7 +352,7 @@ h2.hb-title {
 
   .hero-landscape-eyebrow {
     gap: clamp(9px, calc(var(--u) * .74), 14px);
-    font-size: clamp(11.5px, calc(var(--u) * .74), 14px);
+    font-size: clamp(11.5px, calc(var(--u) * .68), 13px);
   }
   .hero-landscape-eyebrow::after { width: clamp(32px, calc(var(--u) * 3.8), 72px); }
   h1.hero-landscape-title {
@@ -375,7 +361,7 @@ h2.hb-title {
   }
   .hero-landscape-description {
     margin-top: clamp(12px, calc(var(--u) * 1.16), 22px);
-    font-size: clamp(13.5px, calc(var(--u) * 1.1), 21px);
+    font-size: clamp(13.5px, calc(var(--u) * .89), 17px);
   }
 
   .hero-landscape .hero-price {
@@ -385,10 +371,10 @@ h2.hb-title {
   }
   .hero-price-row { gap: clamp(4px, calc(var(--u) * .42), 8px) clamp(7px, calc(var(--u) * .95), 18px); }
   .hero-landscape .hero-price-now { font-size: clamp(28px, calc(var(--u) * 3.2), 62px); }
-  .hero-price-was { font-size: clamp(12px, calc(var(--u) * 1.21), 23px); }
+  .hero-price-was { font-size: clamp(12px, calc(var(--u) * .83), 16px); }
   .hero-price-save {
     padding: clamp(5px, calc(var(--u) * .42), 8px) clamp(8px, calc(var(--u) * .85), 16px);
-    font-size: clamp(11.5px, calc(var(--u) * .84), 16px);
+    font-size: clamp(11.5px, calc(var(--u) * .73), 14px);
   }
 
   .hero-assure {
@@ -398,7 +384,7 @@ h2.hb-title {
   }
   .hero-assure li {
     gap: clamp(5px, calc(var(--u) * .37), 7px);
-    font-size: clamp(11.5px, calc(var(--u) * .76), 14.5px);
+    font-size: clamp(11.5px, calc(var(--u) * .73), 14px);
   }
   .hero-assure li + li { padding-left: clamp(8px, calc(var(--u) * .84), 16px); }
   .hero-assure svg {
@@ -414,7 +400,7 @@ h2.hb-title {
     gap: clamp(7px, calc(var(--u) * .53), 10px);
     min-height: clamp(36px, calc(var(--u) * 2.31), 44px);
     padding: clamp(3px, calc(var(--u) * .26), 5px) clamp(10px, calc(var(--u) * 1.16), 22px) clamp(3px, calc(var(--u) * .26), 5px) clamp(5px, calc(var(--u) * .37), 7px);
-    font-size: clamp(12px, calc(var(--u) * .84), 16px);
+    font-size: clamp(12px, calc(var(--u) * .75), 14.4px);
   }
   .hero-landscape-perk--ghost {
     gap: clamp(8px, calc(var(--u) * .63), 12px);
@@ -437,7 +423,7 @@ h2.hb-title {
   h2.hb-title { font-size: clamp(17px, calc(var(--u) * 1.35), 26px); }
   .hb-note {
     margin-top: clamp(6px, calc(var(--u) * .47), 9px);
-    font-size: clamp(11.5px, calc(var(--u) * .66), 12.5px);
+    font-size: clamp(11px, calc(var(--u) * .63), 12px);
   }
   .hb-form {
     gap: clamp(8px, calc(var(--u) * .63), 12px);
@@ -455,12 +441,12 @@ h2.hb-title {
   }
   .hb-check {
     gap: clamp(7px, calc(var(--u) * .53), 10px);
-    font-size: clamp(11.5px, calc(var(--u) * .66), 12.5px);
+    font-size: clamp(11px, calc(var(--u) * .63), 12px);
   }
   .hb-submit {
     min-height: clamp(42px, calc(var(--u) * 2.68), 51px);
     margin-top: clamp(7px, calc(var(--u) * .58), 11px);
-    font-size: clamp(15px, calc(var(--u) * .95), 18px);
+    font-size: 14.4px;
   }
 }
 @media (max-width: 1179px) {
@@ -503,10 +489,10 @@ h2.hb-title {
     margin-inline: auto;
     padding: 74px clamp(16px, 5vw, 36px) 32px;
   }
-  h1.hero-landscape-title { font-size: clamp(30px, 7.6vw, 54px); }
+  h1.hero-landscape-title { font-size: clamp(32px, 4.2vw, 62px); }
   .hero-landscape-description { margin-top: 16px; }
   .hero-landscape .hero-price { margin-top: 17px; }
-  .hero-landscape .hero-price-now { font-size: clamp(34px, 9vw, 54px); }
+  .hero-landscape .hero-price-now { font-size: clamp(38px, 9vw, 46px); }
   .hero-landscape-stats { margin-top: 16px; }
   .hero-booking { padding: 23px clamp(18px, 5vw, 33px); }
   h2.hb-title { font-size: clamp(19px, 4.6vw, 24px); }

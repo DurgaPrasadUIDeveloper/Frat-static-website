@@ -1,0 +1,166 @@
+<div id="yoda-layout-studio">
+<style>
+#yoda-layout-studio { color-scheme:light dark; }
+#yoda-layout-studio * { box-sizing:border-box; }
+#yoda-layout-studio [hidden] { display:none !important; }
+#yoda-layout-studio .yv {
+  --base:light-dark(#f6efe6,#2c241f);
+  --paper:light-dark(#fffaf3,#3a3028);
+  --ink:light-dark(#31231b,#fff0df);
+  --muted:light-dark(#5e4d42,#dfcbbb);
+  --line:light-dark(#dfcbb9,#6d5546);
+  --accent:light-dark(#8d3b27,#f5b89e);
+  --button:light-dark(#873b28,#f5b89e);
+  --button-ink:light-dark(#fff8f1,#311b14);
+  --emphasis:light-dark(#efd3c1,#52362b);
+  --radius:20px;
+  background:var(--base); color:var(--ink); border-radius:22px;
+  padding:clamp(16px,3vw,34px); min-height:710px;
+  font:14px/1.5 "Segoe UI",system-ui,sans-serif;
+}
+#yoda-layout-studio :is(h2,h3,h4,p,ul) { margin:0; }
+#yoda-layout-studio .yv-intro { display:grid; gap:8px; align-content:start; margin-bottom:24px; }
+#yoda-layout-studio .yv-intro p { font-size:11px; font-weight:750; text-transform:uppercase; letter-spacing:.15em; color:var(--accent); }
+#yoda-layout-studio .yv-intro h2 { font:500 clamp(27px,4.3vw,45px)/1.04 Georgia,serif; letter-spacing:-.04em; text-wrap:balance; }
+#yoda-layout-studio :is(.yv-intro span,.yv-note,.yv-copy p) { color:var(--muted); }
+#yoda-layout-studio h3 { font-size:clamp(17px,2.3vw,24px); line-height:1.15; letter-spacing:-.027em; overflow-wrap:anywhere; }
+#yoda-layout-studio h4 { font-size:13px; }
+#yoda-layout-studio .yv-note { font-size:12px; margin-top:5px; }
+#yoda-layout-studio .yv-price { display:grid; gap:3px; align-content:start; }
+#yoda-layout-studio .yv-price span, #yoda-layout-studio .yv-price small { color:var(--muted); font-size:11px; }
+#yoda-layout-studio .yv-price small { display:flex; flex-wrap:wrap; gap:2px 7px; }
+#yoda-layout-studio .yv-price b { color:var(--accent); }
+#yoda-layout-studio .yv-price strong { font-size:clamp(23px,3.45vw,38px); letter-spacing:-.045em; line-height:1.06; white-space:nowrap; }
+#yoda-layout-studio :is(.yv-buy,.yv-link,select) { min-height:44px; font:inherit; }
+#yoda-layout-studio .yv-buy { border:1px solid transparent; padding:8px 13px; border-radius:12px; color:var(--button-ink); background:var(--button); font-size:13px; font-weight:700; }
+#yoda-layout-studio .yv-buy:hover { background:color-mix(in srgb,var(--button),var(--paper) 12%); }
+#yoda-layout-studio .yv-link { border:0; padding:4px 0; color:var(--accent); background:transparent; font-size:13px; font-weight:650; text-align:start; text-decoration:underline; text-underline-offset:3px; }
+#yoda-layout-studio .yv-copy { display:grid; gap:9px; align-content:start; }
+#yoda-layout-studio .yv-copy ul { padding-inline-start:18px; display:grid; gap:4px; font-size:13px; }
+#yoda-layout-studio .yv-copy li::marker { color:var(--accent); }
+#yoda-layout-studio .yv-offer { display:grid; gap:12px; align-content:start; padding:clamp(14px,2vw,23px); min-width:0; border:1px solid var(--line); border-radius:var(--radius); background:var(--paper); }
+#yoda-layout-studio footer { display:flex; gap:4px 12px; align-items:center; flex-wrap:wrap; }
+#yoda-layout-studio .yv-bento { display:grid; grid-template-columns:minmax(0,1fr) minmax(0,.82fr) minmax(0,.82fr); gap:11px; align-content:start; }
+#yoda-layout-studio .yv-bento .yv-intro { grid-column:1; grid-row:1/4; align-self:center; margin:0; padding-block:10px; }
+#yoda-layout-studio .yv-bento .yv-intro h2 { text-wrap:initial; }
+#yoda-layout-studio .yv-bento .yv-offer:nth-of-type(1) { grid-row:1/span 2; background:var(--emphasis); }
+#yoda-layout-studio .yv-bento .yv-offer:nth-of-type(1) h3 { font:500 clamp(21px,3.1vw,34px)/1.04 Georgia,serif; }
+#yoda-layout-studio .yv-bento .yv-offer:nth-of-type(2) { grid-row:1/span 2; }
+#yoda-layout-studio .yv-bento .yv-offer:nth-of-type(3) { grid-column:2; grid-row:3; }
+#yoda-layout-studio .yv-bento .yv-offer:nth-of-type(4) { grid-column:3; grid-row:3; }
+#yoda-layout-studio .yv-bento .yv-offer:nth-of-type(1) footer { margin-top:8px; }
+#yoda-layout-studio .yv-pass { --base:light-dark(#edeff4,#25303b); --paper:light-dark(#fcfdff,#303d4b); --ink:light-dark(#20324a,#edf5ff); --muted:light-dark(#4c5e75,#c5d5e9); --accent:light-dark(#2a4f7b,#b9d8ff); --line:light-dark(#cfd9e7,#586c83); --button:var(--accent); --button-ink:light-dark(#f8fbff,#182b43); }
+#yoda-layout-studio .yv-pass .yv-intro { justify-items:center; text-align:center; margin-inline:auto; max-width:540px; }
+#yoda-layout-studio .yv-tickets { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:9px; }
+#yoda-layout-studio .yv-tickets .yv-offer { grid-template-rows:1fr auto auto; gap:18px; }
+#yoda-layout-studio .yv-tickets h3 { font-size:clamp(17px,1.85vw,19px); }
+#yoda-layout-studio .yv-tickets .yv-price { padding-top:14px; border-top:1px dashed var(--line); min-height:90px; }
+#yoda-layout-studio .yv-tickets footer { display:grid; gap:3px; }
+#yoda-layout-studio .yv-tickets .yv-link { text-align:center; }
+#yoda-layout-studio .yv-compare { --base:light-dark(#edf2eb,#24322a); --paper:light-dark(#fbfff9,#2e3e35); --ink:light-dark(#26392f,#f1faee); --muted:light-dark(#485d50,#c6dbca); --line:light-dark(#c8d8c7,#576e5b); --accent:light-dark(#275b44,#b9e7cc); --button:var(--accent); --button-ink:light-dark(#f6fff7,#1c3629); }
+#yoda-layout-studio .yv-pair { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:12px; }
+#yoda-layout-studio .yv-column > label { display:grid; gap:6px; font-weight:650; margin-bottom:9px; }
+#yoda-layout-studio .yv-column select { width:100%; min-width:0; padding:7px 10px; border:1px solid var(--line); border-radius:12px; color:var(--ink); background:var(--paper); font-size:16px; }
+#yoda-layout-studio .yv-column .yv-offer { min-height:205px; }
+#yoda-layout-studio dialog { width:min(510px,calc(100% - 28px)); max-height:calc(100% - 28px); overflow:auto; padding:20px; color:var(--ink); background:var(--paper); border:1px solid var(--line); border-radius:var(--radius); }
+#yoda-layout-studio dialog::backdrop { background:#201913aa; }
+#yoda-layout-studio dialog > * + * { margin-top:12px; }
+@media (max-width:810px) {
+  #yoda-layout-studio .yv-tickets { grid-template-columns:repeat(2,minmax(0,1fr)); }
+  #yoda-layout-studio .yv-bento { grid-template-columns:repeat(2,minmax(0,1fr)); }
+  #yoda-layout-studio .yv-bento :is(.yv-intro,.yv-offer:nth-of-type(n)) { grid-row:auto; grid-column:auto; }
+  #yoda-layout-studio .yv-bento .yv-intro { grid-column:1/-1; }
+}
+@media (max-width:540px) {
+  #yoda-layout-studio .yv { min-height:0; }
+  #yoda-layout-studio :is(.yv-bento,.yv-tickets,.yv-pair) { grid-template-columns:1fr; }
+  #yoda-layout-studio .yv-tickets .yv-price, #yoda-layout-studio .yv-column .yv-offer { min-height:0; }
+  #yoda-layout-studio .yv-tickets footer { display:flex; }
+}
+</style>
+<div class="viz-carousel viz-dotted-background" aria-label="New health package designs">
+  <section data-variant="Terracotta Mosaic">
+    <div class="yv yv-bento" aria-label="Terracotta Mosaic styling">
+      <header class="yv-intro"><p>Mr. Yoda's Club</p><h2>Mr. Yoda Popular Health Packages</h2><span>Member prices shown for Mr. Yoda's Club: 10% off, up to ₹ 1,000.</span></header>
+      <article class="yv-offer"><header><h3>Autism Decoder Panel</h3><p class="yv-note">21 tests across 7 categories</p></header><div class="yv-price"><span>Package price</span><strong>₹ 1,00,000</strong></div><footer><button type="button" class="yv-buy cursor-interaction" data-buy="0">Explore &amp; Customise Panel <span aria-hidden="true">↗</span></button><button type="button" class="yv-link cursor-interaction" data-more="0" aria-label="View details for Autism Decoder Panel">View details <span aria-hidden="true">→</span></button></footer></article>
+      <article class="yv-offer"><header><h3>Autism / Neuropsychiatric Panel – Advanced</h3><p class="yv-note">Reports in 3–5 weeks</p></header><div class="yv-price"><span>Club member price</span><strong>₹ 25,999</strong><small><s>₹ 26,999</s><b>Save ₹ 1,000</b></small></div><footer><button type="button" class="yv-buy cursor-interaction" data-buy="1">Book this package <span aria-hidden="true">↗</span></button><button type="button" class="yv-link cursor-interaction" data-more="1" aria-label="View details for Autism / Neuropsychiatric Panel – Advanced">View details <span aria-hidden="true">→</span></button></footer></article>
+      <article class="yv-offer"><header><h3>RBC Folate</h3><p class="yv-note">Reports in 2–4 days</p></header><div class="yv-price"><span>Club member price</span><strong>₹ 2,700</strong><small><s>₹ 3,000</s><b>Save ₹ 300</b></small></div><footer><button type="button" class="yv-buy cursor-interaction" data-buy="2">Book this package <span aria-hidden="true">↗</span></button><button type="button" class="yv-link cursor-interaction" data-more="2" aria-label="View details for RBC Folate">View details <span aria-hidden="true">→</span></button></footer></article>
+      <article class="yv-offer"><header><h3>Vitamin B12 Active; Holotranscobalamin</h3><p class="yv-note">Same-day reports</p></header><div class="yv-price"><span>Club member price</span><strong>₹ 1,800</strong><small><s>₹ 2,000</s><b>Save ₹ 200</b></small></div><footer><button type="button" class="yv-buy cursor-interaction" data-buy="3">Book this package <span aria-hidden="true">↗</span></button><button type="button" class="yv-link cursor-interaction" data-more="3" aria-label="View details for Vitamin B12 Active; Holotranscobalamin">View details <span aria-hidden="true">→</span></button></footer></article>
+    </div>
+  </section>
+  <section data-variant="Package Passes" hidden>
+    <div class="yv yv-pass" aria-label="Package Passes styling">
+      <header class="yv-intro"><p>Mr. Yoda's Club</p><h2>Mr. Yoda Popular Health Packages</h2><span>Member prices shown for Mr. Yoda's Club: 10% off, up to ₹ 1,000.</span></header>
+      <div class="yv-tickets"><article class="yv-offer"><header><h3>Autism Decoder Panel</h3><p class="yv-note">21 tests across 7 categories</p></header><div class="yv-price"><span>Package price</span><strong>₹ 1,00,000</strong></div><footer><button type="button" class="yv-buy cursor-interaction" data-buy="0">Explore &amp; Customise Panel <span aria-hidden="true">↗</span></button><button type="button" class="yv-link cursor-interaction" data-more="0" aria-label="View details for Autism Decoder Panel">View details <span aria-hidden="true">→</span></button></footer></article>
+      <article class="yv-offer"><header><h3>Autism / Neuropsychiatric Panel – Advanced</h3><p class="yv-note">Reports in 3–5 weeks</p></header><div class="yv-price"><span>Club member price</span><strong>₹ 25,999</strong><small><s>₹ 26,999</s><b>Save ₹ 1,000</b></small></div><footer><button type="button" class="yv-buy cursor-interaction" data-buy="1">Book this package <span aria-hidden="true">↗</span></button><button type="button" class="yv-link cursor-interaction" data-more="1" aria-label="View details for Autism / Neuropsychiatric Panel – Advanced">View details <span aria-hidden="true">→</span></button></footer></article>
+      <article class="yv-offer"><header><h3>RBC Folate</h3><p class="yv-note">Reports in 2–4 days</p></header><div class="yv-price"><span>Club member price</span><strong>₹ 2,700</strong><small><s>₹ 3,000</s><b>Save ₹ 300</b></small></div><footer><button type="button" class="yv-buy cursor-interaction" data-buy="2">Book this package <span aria-hidden="true">↗</span></button><button type="button" class="yv-link cursor-interaction" data-more="2" aria-label="View details for RBC Folate">View details <span aria-hidden="true">→</span></button></footer></article>
+      <article class="yv-offer"><header><h3>Vitamin B12 Active; Holotranscobalamin</h3><p class="yv-note">Same-day reports</p></header><div class="yv-price"><span>Club member price</span><strong>₹ 1,800</strong><small><s>₹ 2,000</s><b>Save ₹ 200</b></small></div><footer><button type="button" class="yv-buy cursor-interaction" data-buy="3">Book this package <span aria-hidden="true">↗</span></button><button type="button" class="yv-link cursor-interaction" data-more="3" aria-label="View details for Vitamin B12 Active; Holotranscobalamin">View details <span aria-hidden="true">→</span></button></footer></article></div>
+    </div>
+  </section>
+  <section data-variant="Compare Two Packages" hidden>
+    <div class="yv yv-compare" aria-label="Compare Two Packages styling">
+      <header class="yv-intro"><p>Mr. Yoda's Club</p><h2>Mr. Yoda Popular Health Packages</h2><span>Member prices shown for Mr. Yoda's Club: 10% off, up to ₹ 1,000.</span></header>
+      <div class="yv-pair">
+        <div class="yv-column"><label>Choose first package<select><option value="0" selected>Autism Decoder Panel</option><option value="1">Autism / Neuropsychiatric Panel – Advanced</option><option value="2">RBC Folate</option><option value="3">Vitamin B12 Active; Holotranscobalamin</option></select></label><div class="yv-result" aria-live="polite"><article class="yv-offer"><header><h3>Autism Decoder Panel</h3><p class="yv-note">21 tests across 7 categories</p></header><div class="yv-price"><span>Package price</span><strong>₹ 1,00,000</strong></div><footer><button type="button" class="yv-buy cursor-interaction" data-buy="0">Explore &amp; Customise Panel <span aria-hidden="true">↗</span></button><button type="button" class="yv-link cursor-interaction" data-more="0" aria-label="View details for Autism Decoder Panel">View details <span aria-hidden="true">→</span></button></footer></article></div></div>
+        <div class="yv-column"><label>Choose second package<select><option value="0">Autism Decoder Panel</option><option value="1" selected>Autism / Neuropsychiatric Panel – Advanced</option><option value="2">RBC Folate</option><option value="3">Vitamin B12 Active; Holotranscobalamin</option></select></label><div class="yv-result" aria-live="polite"><article class="yv-offer"><header><h3>Autism / Neuropsychiatric Panel – Advanced</h3><p class="yv-note">Reports in 3–5 weeks</p></header><div class="yv-price"><span>Club member price</span><strong>₹ 25,999</strong><small><s>₹ 26,999</s><b>Save ₹ 1,000</b></small></div><footer><button type="button" class="yv-buy cursor-interaction" data-buy="1">Book this package <span aria-hidden="true">↗</span></button><button type="button" class="yv-link cursor-interaction" data-more="1" aria-label="View details for Autism / Neuropsychiatric Panel – Advanced">View details <span aria-hidden="true">→</span></button></footer></article></div></div>
+      </div>
+    </div>
+  </section>
+</div>
+<template data-dialog>
+  <dialog aria-label="Package preview">
+    <h3></h3>
+    <div class="yv-dialog-body"></div>
+    <button type="button" class="yv-link cursor-interaction" data-close>Close</button>
+  </dialog>
+</template>
+<template data-offer="0"><article class="yv-offer"><header><h3>Autism Decoder Panel</h3><p class="yv-note">21 tests across 7 categories</p></header><div class="yv-price"><span>Package price</span><strong>₹ 1,00,000</strong></div><footer><button type="button" class="yv-buy cursor-interaction" data-buy="0">Explore &amp; Customise Panel <span aria-hidden="true">↗</span></button><button type="button" class="yv-link cursor-interaction" data-more="0" aria-label="View details for Autism Decoder Panel">View details <span aria-hidden="true">→</span></button></footer></article></template>
+<template data-details="0"><header><h3>Autism Decoder Panel</h3><p class="yv-note">21 tests across 7 categories</p></header><div class="yv-copy"><p>A comprehensive panel that examines genetic, metabolic, immune, nutritional, and other factors relevant to a child's developmental health.</p><h4>What’s inside</h4><ul><li>21 tests across 7 categories</li><li>Free home sample collection across India</li><li>Genetic counsellor walkthrough</li><li>12 months of Mr. Yoda Initial Membership</li><li>Option to customise the panel</li></ul></div><div class="yv-price"><span>Package price</span><strong>₹ 1,00,000</strong></div><button type="button" class="yv-buy cursor-interaction" data-buy="0">Explore &amp; Customise Panel <span aria-hidden="true">↗</span></button></template>
+<template data-offer="1"><article class="yv-offer"><header><h3>Autism / Neuropsychiatric Panel – Advanced</h3><p class="yv-note">Reports in 3–5 weeks</p></header><div class="yv-price"><span>Club member price</span><strong>₹ 25,999</strong><small><s>₹ 26,999</s><b>Save ₹ 1,000</b></small></div><footer><button type="button" class="yv-buy cursor-interaction" data-buy="1">Book this package <span aria-hidden="true">↗</span></button><button type="button" class="yv-link cursor-interaction" data-more="1" aria-label="View details for Autism / Neuropsychiatric Panel – Advanced">View details <span aria-hidden="true">→</span></button></footer></article></template>
+<template data-details="1"><header><h3>Autism / Neuropsychiatric Panel – Advanced</h3><p class="yv-note">Reports in 3–5 weeks</p></header><div class="yv-copy"><h4>What’s inside</h4><ul><li>Homocysteine</li><li>NBS-49 Disorders</li><li>Folate receptor antibodies (FRAT)</li><li>CBP (Complete Blood Picture)</li><li>Guanidinoacetate &amp; Creatine (Urine)</li><li>MTHFR</li><li>RBC Folate</li><li>Active B12</li></ul></div><div class="yv-price"><span>Club member price</span><strong>₹ 25,999</strong><small><s>₹ 26,999</s><b>Save ₹ 1,000</b></small></div><button type="button" class="yv-buy cursor-interaction" data-buy="1">Book this package <span aria-hidden="true">↗</span></button></template>
+<template data-offer="2"><article class="yv-offer"><header><h3>RBC Folate</h3><p class="yv-note">Reports in 2–4 days</p></header><div class="yv-price"><span>Club member price</span><strong>₹ 2,700</strong><small><s>₹ 3,000</s><b>Save ₹ 300</b></small></div><footer><button type="button" class="yv-buy cursor-interaction" data-buy="2">Book this package <span aria-hidden="true">↗</span></button><button type="button" class="yv-link cursor-interaction" data-more="2" aria-label="View details for RBC Folate">View details <span aria-hidden="true">→</span></button></footer></article></template>
+<template data-details="2"><header><h3>RBC Folate</h3><p class="yv-note">Reports in 2–4 days</p></header><div class="yv-copy"><p>Evaluates folate stored in red blood cells, indicating long-term status.</p></div><div class="yv-price"><span>Club member price</span><strong>₹ 2,700</strong><small><s>₹ 3,000</s><b>Save ₹ 300</b></small></div><button type="button" class="yv-buy cursor-interaction" data-buy="2">Book this package <span aria-hidden="true">↗</span></button></template>
+<template data-offer="3"><article class="yv-offer"><header><h3>Vitamin B12 Active; Holotranscobalamin</h3><p class="yv-note">Same-day reports</p></header><div class="yv-price"><span>Club member price</span><strong>₹ 1,800</strong><small><s>₹ 2,000</s><b>Save ₹ 200</b></small></div><footer><button type="button" class="yv-buy cursor-interaction" data-buy="3">Book this package <span aria-hidden="true">↗</span></button><button type="button" class="yv-link cursor-interaction" data-more="3" aria-label="View details for Vitamin B12 Active; Holotranscobalamin">View details <span aria-hidden="true">→</span></button></footer></article></template>
+<template data-details="3"><header><h3>Vitamin B12 Active; Holotranscobalamin</h3><p class="yv-note">Same-day reports</p></header><div class="yv-copy"><p>Holotranscobalamin is the active form of vitamin B12, necessary for red blood cell production and nerve function. Low levels can indicate B12 deficiency.</p></div><div class="yv-price"><span>Club member price</span><strong>₹ 1,800</strong><small><s>₹ 2,000</s><b>Save ₹ 200</b></small></div><button type="button" class="yv-buy cursor-interaction" data-buy="3">Book this package <span aria-hidden="true">↗</span></button></template>
+<script>
+(() => {
+  const root = document.getElementById("yoda-layout-studio");
+  const packageNames = ["Autism Decoder Panel","Autism / Neuropsychiatric Panel – Advanced","RBC Folate","Vitamin B12 Active; Holotranscobalamin"];
+  const template = (name, index) => root.querySelector('template[data-' + name + '="' + index + '"]').content.cloneNode(true);
+  for (const column of root.querySelectorAll(".yv-column")) {
+    const select = column.querySelector("select");
+    select.addEventListener("change", () => column.querySelector(".yv-result").replaceChildren(template("offer",select.value)));
+  }
+  for (const product of root.querySelectorAll(".yv")) {
+    const dialog = root.querySelector("template[data-dialog]").content.firstElementChild.cloneNode(true);
+    product.append(dialog);
+    dialog.querySelector("[data-close]").addEventListener("click", () => dialog.close());
+    product.addEventListener("click", (event) => {
+      const button = event.target.closest("[data-more], [data-buy]");
+      if (!button) return;
+      const showingDetails = button.hasAttribute("data-more");
+      const index = button.dataset.more ?? button.dataset.buy;
+      const body = dialog.querySelector(".yv-dialog-body");
+      dialog.querySelector("h3").textContent = packageNames[Number(index)];
+      if (showingDetails) {
+        const info = template("details", index);
+        info.querySelector("h3").remove();
+        body.replaceChildren(info);
+      } else {
+        body.textContent = "Booking preview. On the homepage, this action opens the home collection booking section.";
+      }
+      if (!dialog.open) dialog.showModal();
+    });
+    if (globalThis.Tweak) {
+      const style = { radius:20 };
+      const tweak = new Tweak({ container:product,onChange:() => product.style.setProperty("--radius",style.radius + "px") });
+      tweak.addSlider(style,"radius",{ label:"Corner radius",min:6,max:32,unit:"px" });
+    }
+  }
+})();
+</script>
+<style>
+#yoda-layout-studio .yv-dialog-body { display:grid; gap:12px; }
+#yoda-layout-studio .yv-dialog-body .yv-buy { justify-self:start; }
+</style>
+</div>

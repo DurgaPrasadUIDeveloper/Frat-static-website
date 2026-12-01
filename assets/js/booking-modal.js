@@ -26,7 +26,7 @@
 
   const field = (id, label, type, ph, extra) =>
     `<div>
-        <label for="bk-${id}" class="mb-1 block text-sm font-medium text-slate-700">${label}</label>
+        <label for="bk-${id}" class="mb-1 block text-[13px] font-medium text-slate-700">${label}</label>
         <input id="bk-${id}" name="${id}" type="${type}" placeholder="${ph}" ${extra || ''} class="bk-input" autocomplete="${id === 'phone' ? 'tel' : id === 'name' ? 'name' : 'address-level2'}" />
         <p class="bk-err" data-err="${id}" hidden></p>
       </div>`;
@@ -48,13 +48,13 @@
 
           <div data-bk-view="form">
             <h2 id="bk-title" class="pr-10 text-2xl font-bold text-brand-900">Schedule your free home sample collection</h2>
-            <p class="mt-2 text-sm text-slate-500">*Prices are subject to change as per city.</p>
+            <p class="mt-2 text-xs text-slate-500">*Prices are subject to change as per city.</p>
             <form data-bk-form novalidate class="mt-7 space-y-5">
               ${field('name', 'Name', 'text', 'Enter your name', 'required')}
               ${field('phone', 'Phone number', 'tel', '+91 Enter phone number', 'required inputmode="tel"')}
               ${field('city', 'City', 'text', 'Enter city name', 'required')}
               <div>
-                <label class="flex items-start gap-3 text-sm">
+                <label class="flex items-start gap-3 text-xs">
                   <input type="checkbox" name="consent" required class="mt-1 h-4 w-4 accent-brand-600" />
                   <span>You hereby affirm &amp; authorise Mr. Yoda to process personal data as per Privacy Policy.</span>
                 </label>
@@ -71,7 +71,7 @@
               <path data-bk-tick d="M21 37l10 10 20-22" stroke="#9b3913" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" />
             </svg>
             <h2 class="mt-5 text-2xl font-bold text-brand-900">Thank you!</h2>
-            <p class="mx-auto mt-2 max-w-sm leading-relaxed">We will contact you shortly to confirm your home sample pickup.</p>
+            <p class="mx-auto mt-2 max-w-sm text-sm leading-relaxed">We will contact you shortly to confirm your home sample pickup.</p>
             <button type="button" data-bk-close class="btn mt-7">Close</button>
           </div>
         </div>

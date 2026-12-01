@@ -149,7 +149,8 @@
     // finish on the nearest resting place instead of stopping between panels.
     function settle() {
       settleTimer = 0;
-      if (!nativeEvents || moving() || document.documentElement.classList.contains('bk-open')) return;
+      if (!nativeEvents || moving() || document.documentElement.classList.contains('bk-open') ||
+          document.documentElement.classList.contains('pk-drawer-open')) return;
       nativeEvents = false;
       const { stops, usable } = sectionStops();
       const y = window.scrollY;
@@ -160,6 +161,7 @@
     window.addEventListener('wheel', (event) => {
       if (motionPreference.matches ||
           document.documentElement.classList.contains('bk-open') ||
+          document.documentElement.classList.contains('pk-drawer-open') ||
           event.ctrlKey || event.shiftKey || Math.abs(event.deltaY) <= Math.abs(event.deltaX)) return;
       // Only opt out for components that own their wheel scrolling (the booking
       // modal). Nothing else on the page may stop the wheel from working.

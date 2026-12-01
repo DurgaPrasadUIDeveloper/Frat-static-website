@@ -1,6 +1,6 @@
 .frat-about {
   padding-block: 0 clamp(24px, 4vw, 60px);
-  background: #fbf6ee;
+  background: #faf5ec;
 }
 
 .frat-about-grid {
@@ -12,7 +12,7 @@
   width: min(100%, 1680px);
   margin-inline: auto;
   overflow: visible;
-  background: #fbf6ee;
+  background: #faf5ec;
 }
 
 .frat-about-grid > * {
@@ -50,7 +50,7 @@
   row-gap: clamp(14px, 1.3vw, 22px);
   /* The section already clears the fixed header (padding-block-start), so only a small extra top gap. */
   padding: clamp(12px, 1.5vw, 26px) clamp(28px, 5vw, 82px) clamp(26px, 3.2vw, 52px);
-  background: #fbf6ee;
+  background: #faf5ec;
   color: #2e2920;
 }
 
@@ -58,9 +58,9 @@ h2.frat-about-kicker {
   display: block;
   max-width: none;
   color: #2e2920;
-  font-size: clamp(36px, 4.65vw, 72px);
+  font-size: var(--fs-h2);
   font-weight: 500;
-  line-height: .98;
+  line-height: 1.08;
   letter-spacing: -.035em;
   text-transform: none;
 }
@@ -74,8 +74,8 @@ h2.frat-about-kicker {
 .frat-about-copy p {
   max-width: 700px;
   color: #3d3329;
-  font-size: clamp(18px, 1.72vw, 29px);
-  line-height: 1.5;
+  font-size: clamp(16px, 1.1vw, 18px);
+  line-height: 1.55;
 }
 
 /* The note sits under the paragraph, in the right-hand column. */
@@ -83,8 +83,8 @@ h2.frat-about-kicker {
   grid-column: 2;
   max-width: 700px;
   color: #3d3329;
-  font-size: clamp(15px, 1.1vw, 19px);
-  line-height: 1.4;
+  font-size: clamp(14.5px, .9vw, 16px);
+  line-height: 1.45;
 }
 
 .frat-about-notice strong { font-weight: 600; }

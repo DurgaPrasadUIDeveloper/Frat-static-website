@@ -1,16 +1,16 @@
-/* "What it does" + "Where it helps": soft peach section with horizontal benefit cards and five illustrated topic cards. */
+/* "What it does" + "Where it helps": soft peach section with horizontal benefit cards and five icon topic cards. */
 .frat-evaluation {
   --fe-ink: #2b1d14;
   --fe-text: #3a2a1f;
   --fe-rust: #d0693a;
-  --fe-line: #ecd9cb;
+  --fe-line: #eee6de;
   position: relative;
   isolation: isolate;
   overflow: hidden;
   padding-block: clamp(48px, 6vw, 96px);
   color: var(--fe-text);
   font-family: "Poppins", "Poppins Fallback", sans-serif;
-  background: linear-gradient(180deg, #fef8f3, #fcf1e9);
+  background: #faf5ec;
 }
 
 /* ---- Eyebrow + headings ---- */
@@ -20,7 +20,7 @@
   gap: 14px;
   margin: 0 0 clamp(12px, 1.4vw, 18px);
   color: var(--fe-rust);
-  font-size: clamp(12px, .95vw, 14px);
+  font-size: clamp(12px, .9vw, 13px);
   font-weight: 600;
   letter-spacing: .1em;
   text-transform: uppercase;
@@ -37,8 +37,8 @@
 .frat-evaluation h3 {
   margin: 0;
   color: var(--fe-ink);
-  font-size: clamp(30px, 3.4vw, 48px);
-  line-height: 1.14;
+  font-size: var(--fs-h2);
+  line-height: 1.1;
   font-weight: 500;
   letter-spacing: -.03em;
   text-wrap: balance;
@@ -50,7 +50,7 @@
   grid-template-columns: minmax(0, .9fr) minmax(0, 2fr);
   align-items: center;
   gap: clamp(28px, 3.4vw, 56px);
-  padding-bottom: clamp(36px, 4vw, 60px);
+  padding-bottom: clamp(56px, 7.5vw, 120px);
 }
 .frat-evaluation-purpose h2 { max-width: 420px; }
 .frat-mechanism {
@@ -73,8 +73,8 @@
   overflow: hidden;
   border: 2px solid #fff;
   border-radius: 26px;
-  background: linear-gradient(120deg, #fdf5ef 0%, #fff9f5 55%, #fdeee5 100%);
-  box-shadow: 0 18px 36px -22px rgba(120, 70, 40, .35), 0 2px 6px rgba(120, 70, 40, .06);
+  background: linear-gradient(120deg, #fcf9f5 0%, #fff9f5 55%, #fbf5ef 100%);
+  box-shadow: 0 18px 36px -22px rgba(100, 78, 58, .35), 0 2px 6px rgba(100, 78, 58, .06);
 }
 .fe-step-media {
   align-self: stretch;
@@ -82,7 +82,7 @@
   place-items: center;
 }
 .fe-step--green .fe-step-media { background: linear-gradient(110deg, #e1eedd, rgba(225, 238, 221, 0) 95%); }
-.fe-step--orange .fe-step-media { background: linear-gradient(110deg, #fbe0d0, rgba(251, 224, 208, 0) 95%); }
+.fe-step--orange .fe-step-media { background: linear-gradient(110deg, #f8ede3, rgba(251, 224, 208, 0) 95%); }
 .fe-step-media img {
   display: block;
   width: 100%;
@@ -97,7 +97,7 @@
   margin: 0;
   padding-block: 14px;
   color: var(--fe-ink);
-  font-size: clamp(15px, 1.3vw, 19px);
+  font-size: clamp(15px, 1.05vw, 17px);
   line-height: 1.4;
   font-weight: 500;
   letter-spacing: -.015em;
@@ -148,6 +148,8 @@
   list-style: none;
 }
 .fe-card {
+  --fe-tint: #f8ede4;
+  --fe-accent: #d9603f;
   position: relative;
   display: flex;
   flex-direction: column;
@@ -155,41 +157,40 @@
   overflow: hidden;
   border: 2px solid #fff;
   border-radius: 24px;
-  background: linear-gradient(180deg, #fdf3ec, #fffaf6 60%);
-  box-shadow: 0 18px 36px -22px rgba(120, 70, 40, .38), 0 2px 6px rgba(120, 70, 40, .06);
+  background: #fff;
+  box-shadow: 0 18px 36px -22px rgba(100, 78, 58, .38), 0 2px 6px rgba(100, 78, 58, .06);
 }
-.fe-card-media {
-  aspect-ratio: 1 / .86;
-  overflow: hidden;
-  background: linear-gradient(180deg, #fbe5d9, #fdf3ec);
-}
-.fe-card--green .fe-card-media { background: linear-gradient(180deg, #f9e7da, #fdf3ec); }
-.fe-card--purple .fe-card-media { background: linear-gradient(180deg, #f4e6ec, #fbf1f1); }
-.fe-card-media img {
-  display: block;
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  object-position: 50% 62%;
-  mix-blend-mode: multiply;
+.fe-card--rose   { --fe-tint: #fbe8df; --fe-accent: #d9603f; }
+.fe-card--green  { --fe-tint: #e8f1e4; --fe-accent: #4a8f5e; }
+.fe-card--blue   { --fe-tint: #e5eef6; --fe-accent: #4a88b8; }
+.fe-card--orange { --fe-tint: #fbebdd; --fe-accent: #e07738; }
+.fe-card--purple { --fe-tint: #f1e6f4; --fe-accent: #9055a8; }
+@media (hover: hover) {
+  .fe-card { transition: translate .3s cubic-bezier(.2, .7, .2, 1), box-shadow .3s; }
+  .fe-card:hover { translate: 0 -4px; box-shadow: 0 26px 44px -22px rgba(100, 78, 58, .45), 0 2px 6px rgba(100, 78, 58, .06); }
 }
 .fe-card-body {
   display: flex;
   flex: 1;
   flex-direction: column;
   align-items: center;
-  gap: 10px;
-  padding: 0 clamp(14px, 1.4vw, 20px) clamp(20px, 2vw, 28px);
+  gap: clamp(16px, 1.4vw, 22px);
+  padding: clamp(28px, 2.6vw, 38px) clamp(16px, 1.5vw, 22px) clamp(26px, 2.4vw, 34px);
   text-align: center;
-  margin-top: -26px;
-  position: relative;
 }
-.fe-card-body .fe-ico { width: 52px; height: 52px; border: 3px solid #fff; }
+.fe-card-body .fe-ico {
+  width: clamp(60px, 4.4vw, 72px);
+  height: clamp(60px, 4.4vw, 72px);
+  border: 4px solid #fff;
+  box-shadow: 0 0 0 clamp(6px, .6vw, 9px) color-mix(in srgb, var(--fe-accent) 16%, transparent),
+              0 14px 22px -10px color-mix(in srgb, var(--fe-accent) 65%, transparent);
+}
+.fe-card-body .fe-ico svg { width: 50%; height: 50%; }
 .fe-card-body h4 {
   margin: 0;
   color: var(--fe-ink);
-  font-size: clamp(14px, 1.15vw, 17px);
-  line-height: 1.35;
+  font-size: 15px;
+  line-height: 1.45;
   font-weight: 500;
   letter-spacing: -.015em;
 }
@@ -217,5 +218,6 @@
   .fe-ico { width: 44px; height: 44px; }
   .frat-evaluation-grid { grid-template-columns: 1fr; gap: 16px; }
   .fe-card:nth-child(5) { width: auto; grid-column: auto; }
-  .fe-card-media { aspect-ratio: 1.45 / 1; }
+  .fe-card-body { flex-direction: row; align-items: center; gap: 18px; padding: 18px 20px; text-align: left; }
+  .fe-card-body .fe-ico { flex: none; width: 56px; height: 56px; }
 }
