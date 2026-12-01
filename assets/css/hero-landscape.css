@@ -470,6 +470,7 @@ h2.hb-title {
 }
 @media (min-width: 768px) and (max-width: 1023px) {
   .hero-landscape-inner {
+    --hero-row-gap: 32px;
     grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 32px;
   }
@@ -480,12 +481,21 @@ h2.hb-title {
   }
 }
 @media (max-width: 767px) {
+  /* Phone layout: the video is its own rounded block at the top; the text and the
+     booking form sit below it on plain cream (nothing is laid over the video). */
   .hero-scene {
-    display: grid;
-    align-items: end;
-    min-height: clamp(120px, 36vw, 205px);
+    position: relative;
+    order: -1;
+    aspect-ratio: 16 / 9;
+    overflow: hidden;
+    border-radius: clamp(18px, 5.5vw, 28px);
+    background: #e8d7bd;
+    box-shadow: 0 14px 30px -18px #49341c66;
   }
+  .hero-scene-frame { z-index: 0; }
+  .hero-scene-frame::after { display: none; }
   .hero-landscape-inner {
+    --hero-row-gap: 22px;
     grid-template-columns: minmax(0, 1fr);
     gap: 22px;
     min-height: 0;
@@ -503,4 +513,17 @@ h2.hb-title {
 }
 @media (max-width: 359px) {
   .site-header--landscape .brand-by { display: none; }
+}
+
+/* Tablet and phone: the booking form sits on plain cream below the video,
+   not on top of the background video. (Desktop keeps the form beside the video.) */
+@media (max-width: 1023px) {
+  .hero-booking { position: relative; }
+  .hero-booking::before {
+    content: '';
+    position: absolute;
+    z-index: -1;
+    inset: calc(var(--hero-row-gap, 22px) * -1) -100vw -120px;
+    background: var(--hero-cream);
+  }
 }
