@@ -17,12 +17,18 @@
   }
 
   const sectionDuration = 1.05;
+  // Programmatic moves (section steps, anchor links, back to top) ease in and out.
+  const easeInOutSine = (progress) => (1 - Math.cos(progress * Math.PI)) / 2;
+  // Wheel scrolling on the inner pages eases OUT, so every notch starts moving immediately and a
+  // continuous roll keeps up with the wheel. (An ease-in curve restarts on each wheel event and made the
+  // page feel late and sticky.) The home page does not smooth the wheel: it steps from section to section.
+  const easeOutExpo = (progress) => Math.min(1, 1.001 - Math.pow(2, -10 * progress));
   const locomotive = !motionPreference.matches && window.LocomotiveScroll ?
     new window.LocomotiveScroll({
       lenisOptions: {
         smoothWheel: !homeHero,
-        duration: sectionDuration,
-        easing: (progress) => (1 - Math.cos(progress * Math.PI)) / 2,
+        duration: homeHero ? sectionDuration : 1.1,
+        easing: homeHero ? easeInOutSine : easeOutExpo,
         virtualScroll: ({ event }) => !homeHero || event.type !== 'wheel',
       },
       scrollCallback: () => ScrollTrigger.update(),
@@ -211,13 +217,15 @@
     a.addEventListener('click', (e) => {
       if (e.defaultPrevented || e.button || e.metaKey || e.ctrlKey || e.altKey || e.shiftKey) return;
       const id = a.getAttribute('href');
-      const target = id.length > 1 ? document.querySelector(id) : null;
+      // "#top" always means the top of the page, even where the page has no #top element (inner pages)
+      const toTop = id === '#top';
+      const target = toTop ? (document.querySelector('#top') || document.documentElement) : (id.length > 1 ? document.querySelector(id) : null);
       if (!target) return;
       e.preventDefault();
       const immediate = motionPreference.matches;
       if (locomotive) {
-        const y = target === homeHero ? 0 : target.getBoundingClientRect().top + window.scrollY - sectionOffset(target);
-        locomotive.scrollTo(y, { immediate });
+        const y = toTop || target === homeHero ? 0 : target.getBoundingClientRect().top + window.scrollY - sectionOffset(target);
+        locomotive.scrollTo(y, { immediate, duration: sectionDuration, easing: easeInOutSine });
       } else {
         target.scrollIntoView({ behavior: immediate ? 'instant' : 'smooth' });
       }

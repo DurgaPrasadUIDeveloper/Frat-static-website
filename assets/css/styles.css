@@ -492,7 +492,29 @@ main > section.hero-poster { margin-top: 12px; }
 @media (min-width: 768px) and (max-width: 1199px) { .site-pill .brand-by { display: none; } }
 @media (max-width: 400px) { .brand-lockup { gap: 8px; } .brand-by { padding-left: 8px; font-size: 11px; } }
 .site-header #menu-toggle:hover { background: #f2e7d5; }
+/* Menu: shown inline from 880px up; below that the hamburger menu is used (six items need the room) */
+@media (min-width: 880px) {
+  .site-header .site-nav { display: flex; }
+  .site-header #menu-toggle, .site-header #mobile-menu { display: none !important; }
+}
 #mobile-menu .nav-link:hover { background: rgba(43, 33, 24, .06); }
+
+/* Inner pages (everything except the home page): solid white pill, nav kept on one line on tablets */
+.site-header.site-header--inner .site-pill,
+.site-header.site-header--inner[data-over="false"] .site-pill {
+  background: #fff;
+  border-color: #eee6da;
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+}
+.site-header--inner .glass-strong { background: #fff; }
+.site-header--inner .site-pill .nav-link,
+.site-header--inner .site-pill > a:last-of-type { white-space: nowrap; }
+@media (min-width: 880px) and (max-width: 1023px) {
+  .site-header--inner .site-pill { gap: 8px; }
+  .site-header--inner .site-pill .nav-link { padding-inline: 8px; font-size: 13px; }
+  .site-header--inner .site-pill > a:last-of-type { padding-inline: 14px; font-size: 13px; }
+}
 
 
 /* ===== Video: click-to-play YouTube embed ===== */
@@ -539,7 +561,7 @@ details[data-faq]:hover, article.rounded-2xl:hover { border-color: #d9c9ae; box-
    - .btn--light : cream pill for dark or photo backgrounds (same rainbow hover).
    - .btn--ghost : outlined pill for secondary actions (hover lifts and the outline turns solid ink).
    Use .btn on links and buttons; .btn--sm is compact (header), .btn--block is full width,
-   .btn--desktop hides it below 768px. The section buttons listed in the :is() lists below share the same look. */
+   .btn--desktop hides it below 880px. The section buttons listed in the :is() lists below share the same look. */
 .btn {
   display: inline-flex;
   align-items: center;
@@ -561,15 +583,15 @@ details[data-faq]:hover, article.rounded-2xl:hover { border-color: #d9c9ae; box-
 .btn--sm svg { width: 17px; height: 17px; }
 .btn--block { display: flex; width: 100%; }
 .btn--desktop { display: none; }
-@media (min-width: 768px) { .btn--desktop { display: inline-flex; } }
+@media (min-width: 880px) { .btn--desktop { display: inline-flex; } }
 
-:is(.btn, .pk-cta, .ft-btn, .hb-submit, .hb-again, .to-top, .hero-landscape-perk--ghost) {
+:is(.btn, .pk-cta, .ft-btn, .hb-submit, .to-top, .hero-landscape-perk--ghost) {
   isolation: isolate;
   letter-spacing: .025em;
   user-select: none;
 }
-:is(.btn, .pk-cta, .ft-btn, .hb-submit, .hb-again) { position: relative; }
-:is(.btn, .pk-cta, .ft-btn, .hb-submit, .hb-again, .to-top) {
+:is(.btn, .pk-cta, .ft-btn, .hb-submit) { position: relative; }
+:is(.btn, .pk-cta, .ft-btn, .hb-submit, .to-top) {
   border: 1px solid transparent;
   background-color: #2b2118;
   color: #faf5ec;
@@ -578,7 +600,7 @@ details[data-faq]:hover, article.rounded-2xl:hover { border-color: #d9c9ae; box-
   transition: color .3s cubic-bezier(0, 0, .2, 1), background-color .3s cubic-bezier(0, 0, .2, 1), border-color .3s cubic-bezier(0, 0, .2, 1), translate .3s cubic-bezier(0, 0, .2, 1);
 }
 /* Rainbow layer: hidden until hover/focus, then it fades in and flows sideways. */
-:is(.btn, .pk-cta, .ft-btn, .hb-submit, .hb-again, .to-top, .hero-landscape-perk--ghost)::before {
+:is(.btn, .pk-cta, .ft-btn, .hb-submit, .to-top, .hero-landscape-perk--ghost)::before {
   content: "";
   position: absolute;
   inset: -1px;
@@ -593,18 +615,18 @@ details[data-faq]:hover, article.rounded-2xl:hover { border-color: #d9c9ae; box-
   transition: opacity .5s;
   animation: btn-flow 6s linear infinite paused;
 }
-:is(.btn, .pk-cta, .ft-btn, .hb-submit, .hb-again, .to-top, .hero-landscape-perk--ghost):not(:disabled):is(:hover, :focus-visible) { color: #2b2118; }
-:is(.btn, .pk-cta, .ft-btn, .hb-submit, .hb-again, .to-top, .hero-landscape-perk--ghost):not(:disabled):is(:hover, :focus-visible)::before { opacity: 1; animation-play-state: running; }
+:is(.btn, .pk-cta, .ft-btn, .hb-submit, .to-top, .hero-landscape-perk--ghost):not(:disabled):is(:hover, :focus-visible) { color: #2b2118; }
+:is(.btn, .pk-cta, .ft-btn, .hb-submit, .to-top, .hero-landscape-perk--ghost):not(:disabled):is(:hover, :focus-visible)::before { opacity: 1; animation-play-state: running; }
 @media (hover: hover) {
-  :is(.btn, .pk-cta, .ft-btn, .hb-submit, .hb-again, .hero-landscape-perk--ghost):not(:disabled):hover { translate: 0 -2px; }
+  :is(.btn, .pk-cta, .ft-btn, .hb-submit, .hero-landscape-perk--ghost):not(:disabled):hover { translate: 0 -2px; }
 }
-:is(.btn, .pk-cta, .ft-btn, .hb-submit, .hb-again, .hero-landscape-perk--ghost):not(:disabled):active { translate: 0 0; }
+:is(.btn, .pk-cta, .ft-btn, .hb-submit, .hero-landscape-perk--ghost):not(:disabled):active { translate: 0 0; }
 @keyframes btn-flow {
   from { background-position: 0 0, 0 0; }
   to { background-position: 0 0, 200% 0; }
 }
 @media (prefers-reduced-motion: reduce) {
-  :is(.btn, .pk-cta, .ft-btn, .hb-submit, .hb-again, .to-top, .hero-landscape-perk--ghost)::before { animation: none; }
+  :is(.btn, .pk-cta, .ft-btn, .hb-submit, .to-top, .hero-landscape-perk--ghost)::before { animation: none; }
 }
 /* Cream pill for dark or photo backgrounds */
 .btn--light { background-color: #faf5ec; color: #2b2118; box-shadow: 0 14px 34px -18px rgba(43, 33, 24, .5); }
@@ -613,6 +635,10 @@ details[data-faq]:hover, article.rounded-2xl:hover { border-color: #d9c9ae; box-
 .btn--ghost { background-color: transparent; color: #2b2118; border-color: rgba(43, 33, 24, .2); }
 .btn--ghost:not(:disabled):hover { border-color: #2b2118; }
 .btn--ghost::before { content: none; }
+/* Outlined pill for secondary actions on dark backgrounds */
+.btn.btn--ghost-light { background-color: transparent; color: #faf5ec; border-color: rgba(250, 245, 236, .4); }
+.btn.btn--ghost-light:not(:disabled):is(:hover, :focus-visible) { border-color: #faf5ec; color: #faf5ec; }
+.btn.btn--ghost-light::before { content: none; }
 /* Solid ink outline that keeps the rainbow hover (used by the package buttons) */
 .btn--outline,
 .pk-cta { background-color: transparent; color: #2b2118; border-color: #2b2118; }

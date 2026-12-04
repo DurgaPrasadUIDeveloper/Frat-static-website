@@ -141,7 +141,7 @@
 }
 .frat-evaluation-grid {
   display: grid;
-  grid-template-columns: repeat(5, minmax(0, 1fr));
+  grid-template-columns: repeat(4, minmax(0, 1fr));
   gap: clamp(14px, 1.4vw, 22px);
   margin: 0;
   padding: 0;
@@ -196,11 +196,8 @@
 }
 
 /* ---- Responsive ---- */
-@media (max-width: 1199px) {
-  .frat-evaluation-grid { grid-template-columns: repeat(6, minmax(0, 1fr)); }
-  .fe-card { grid-column: span 2; }
-  .fe-card:nth-child(4) { grid-column: 2 / span 2; }
-  .fe-card:nth-child(5) { grid-column: 4 / span 2; }
+@media (max-width: 1023px) {
+  .frat-evaluation-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
 @media (max-width: 1099px) {
   .frat-purpose-layout { grid-template-columns: 1fr; gap: 26px; }
@@ -209,15 +206,11 @@
 @media (max-width: 767px) {
   .frat-mechanism { grid-template-columns: 1fr; }
   .fe-step { min-height: 140px; }
-  .frat-evaluation-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .fe-card, .fe-card:nth-child(4), .fe-card:nth-child(5) { grid-column: auto; }
-  .fe-card:nth-child(5) { grid-column: 1 / -1; width: calc(50% - 7px); justify-self: center; }
 }
 @media (max-width: 519px) {
   .fe-step { grid-template-columns: minmax(96px, 36%) minmax(0, 1fr); border-radius: 22px; }
   .fe-ico { width: 44px; height: 44px; }
   .frat-evaluation-grid { grid-template-columns: 1fr; gap: 16px; }
-  .fe-card:nth-child(5) { width: auto; grid-column: auto; }
   .fe-card-body { flex-direction: row; align-items: center; gap: 18px; padding: 18px 20px; text-align: left; }
   .fe-card-body .fe-ico { flex: none; width: 56px; height: 56px; }
 }

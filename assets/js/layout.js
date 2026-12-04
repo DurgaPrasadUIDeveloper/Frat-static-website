@@ -5,15 +5,18 @@
 (function () {
   // On the home page links are in-page anchors; on inner pages they point back to index.html
   const base = document.getElementById('top') ? '' : 'index.html';
+  // abs: the link is a page of its own, not a section of the home page
   const NAV = [
     { href: '#frat', label: 'FRAT Test' },
-    { href: '#home-collection', label: 'Home Collection' },
+    { href: 'about-us.html', label: 'About Us', abs: true },
     { href: '#packages', label: 'Packages' },
     { href: '#faq', label: 'FAQ' },
+    { href: 'blog.html', label: 'Blog', abs: true },
+    { href: 'contact-us.html', label: 'Contact Us', abs: true },
   ];
 
   const links = (cls) =>
-    NAV.map((n) => `<a href="${base}${n.href}" class="${cls}">${n.label}</a>`).join('');
+    NAV.map((n) => `<a href="${n.abs ? '' : base}${n.href}" class="${cls}">${n.label}</a>`).join('');
 
   const header = `
   <header id="site-header-bar" class="site-header fixed inset-x-0 top-0 z-50" data-over="true" data-tone="light">
@@ -23,16 +26,16 @@
         <img src="assets/img/logo-light.svg" alt="" width="123" height="32" class="logo-light hidden h-8 w-auto" aria-hidden="true" />
         <span class="brand-by">by Yoda Diagnostics</span>
       </a>
-      <nav class="nav-pill hidden items-center gap-1 md:flex" aria-label="Main">${links('nav-link')}</nav>
+      <nav class="nav-pill site-nav hidden items-center gap-1" aria-label="Main">${links('nav-link')}</nav>
       <a href="${base}#book" class="btn btn--sm btn--desktop">
         Book home collection
         <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10h12M11 5l5 5-5 5"/></svg>
       </a>
-      <button id="menu-toggle" class="nav-pill grid h-11 w-11 place-items-center rounded-full text-brand-900 md:hidden" aria-label="Open menu" aria-expanded="false">
+      <button id="menu-toggle" class="nav-pill grid h-11 w-11 place-items-center rounded-full text-brand-900" aria-label="Open menu" aria-expanded="false">
         <span class="text-xl leading-none">&#9776;</span>
       </button>
     </div>
-    <div id="mobile-menu" class="mx-auto hidden max-w-[1240px] pb-4 pt-2 md:hidden">
+    <div id="mobile-menu" class="mx-auto hidden max-w-[1240px] pb-4 pt-2">
       <nav class="glass glass-strong flex flex-col gap-1 rounded-3xl p-3" aria-label="Mobile">${links('nav-link nav-link--block')}
         <a href="${base}#book" class="btn btn--block mt-1">Book home collection <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10h12M11 5l5 5-5 5"/></svg></a>
       </nav>
@@ -53,8 +56,8 @@
     { label: 'Active Vitamin B12 (Holotranscobalamin)', href: '#packages' },
   ];
   const FT_COMPANY = [
-    { label: 'About Us' },
-    { label: 'Contact Us' },
+    { label: 'About Us', href: 'about-us.html', abs: true },
+    { label: 'Contact Us', href: 'contact-us.html', abs: true },
     { label: 'Customer Queries' },
     { label: 'Blog' },
     { label: 'FAQs', href: 'faq.html', abs: true },
@@ -185,6 +188,7 @@
   if (bar) {
     bar.dataset.tone = (hero && hero.dataset.hero) || 'light';
     bar.classList.toggle('site-header--landscape', !!document.querySelector('.hero-landscape'));
+    bar.classList.toggle('site-header--inner', !document.getElementById('top')); // every page except the home page
     const sync = () => {
       const over = !!hero && hero.getBoundingClientRect().bottom > 90;
       const state = String(over);

@@ -1,0 +1,97 @@
+/*
+ * Inner-page banner (faq.html, contact-us.html, about-us.html, thank-you.html).
+ * Light peach panel: breadcrumb, H1 and intro text on the left, a soft illustration dissolving into the
+ * background on the right. Uses the site's own font (Poppins), ink and rust colours.
+ *
+ * Markup:
+ *   <section data-hero="banner" class="pb">
+ *     <div class="wrap pb-inner">
+ *       <div class="pb-copy"> nav.pb-crumbs, h1.pb-title, p.pb-lead, .pb-actions </div>
+ *       <div class="pb-art" aria-hidden="true"><img ...></div>
+ *     </div>
+ *   </section>
+ */
+.pb {
+  position: relative;
+  isolation: isolate;
+  background: linear-gradient(115deg, #fdf4ea 0%, #fbebdc 55%, #f9e1cc 100%);
+  color: #4a3b2e;
+}
+/* warm glow behind the illustration */
+.pb::before {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  content: "";
+  background:
+    radial-gradient(42% 75% at 80% 45%, rgba(255, 216, 165, .45), transparent 72%),
+    linear-gradient(180deg, transparent 70%, rgba(255, 253, 248, .55));
+  pointer-events: none;
+}
+
+.pb-inner {
+  display: grid;
+  grid-template-columns: minmax(0, 1.2fr) minmax(0, .8fr);
+  align-items: center;
+  gap: clamp(20px, 3.5vw, 64px);
+  min-height: clamp(360px, 29vw, 480px);
+  padding-top: clamp(108px, 8.4vw, 136px);
+  padding-bottom: clamp(30px, 3.2vw, 52px);
+}
+.pb-copy { min-width: 0; }
+
+/* ---- Breadcrumb ---- */
+.pb-crumbs ol { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 8px; margin: 0; padding: 0; list-style: none; font-size: 14px; line-height: 1.4; }
+.pb-crumbs li { display: inline-flex; align-items: center; gap: 8px; color: #2b2118; font-weight: 500; }
+.pb-crumbs li + li::before {
+  width: 6px;
+  height: 6px;
+  border-top: 1.5px solid #a8957d;
+  border-right: 1.5px solid #a8957d;
+  content: "";
+  transform: rotate(45deg);
+}
+.pb-crumbs a { color: #75634e; font-weight: 400; text-decoration: none; transition: color .25s; }
+.pb-crumbs a:is(:hover, :focus-visible) { color: #b03e10; text-decoration: underline; text-underline-offset: 4px; }
+
+/* ---- Text ---- */
+.pb-title {
+  margin-top: clamp(16px, 1.6vw, 24px);
+  color: #2b2118;
+  font-size: clamp(32px, 4vw, 56px);
+  line-height: 1.07;
+  letter-spacing: -.035em;
+  text-wrap: balance;
+}
+.pb-lead { max-width: 38rem; margin-top: 18px; color: #4a3b2e; font-size: clamp(16.5px, 1.3vw, 19px); line-height: 1.6; }
+.pb-lead + .pb-lead { margin-top: 12px; }
+.pb-lead--strong { color: #2b2118; font-size: clamp(18px, 1.55vw, 22px); font-weight: 500; line-height: 1.45; letter-spacing: -.01em; }
+.pb-actions { display: flex; flex-wrap: wrap; gap: 14px; margin-top: 30px; }
+@media (max-width: 519px) { .pb-actions .btn { width: 100%; } }
+
+/* ---- Illustration: dissolves into the peach background ---- */
+.pb-art { position: relative; justify-self: end; width: min(100%, 480px); aspect-ratio: 3 / 2; }
+.pb-art--square { width: min(100%, 340px); aspect-ratio: 1 / 1; }
+.pb-art--square img { object-fit: contain; }
+.pb-art img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  mix-blend-mode: multiply;
+  -webkit-mask-image: radial-gradient(closest-side, #000 52%, transparent 100%);
+  mask-image: radial-gradient(closest-side, #000 52%, transparent 100%);
+}
+@media (max-width: 767px) {
+  .pb-inner { grid-template-columns: minmax(0, 1fr); min-height: 0; padding-bottom: 44px; }
+  .pb-art { display: none; }
+}
+
+/* ---- Thank-you tick (animated) ---- */
+.pb-tick { display: block; margin-top: clamp(18px, 1.8vw, 26px); }
+.pb-tick-ring { stroke-dasharray: 208; animation: pb-ring .8s cubic-bezier(.22, .61, .36, 1) both; }
+.pb-tick-mark { stroke-dasharray: 46; animation: pb-mark .5s .55s cubic-bezier(.22, .61, .36, 1) both; }
+@keyframes pb-ring { from { stroke-dashoffset: 208; } to { stroke-dashoffset: 0; } }
+@keyframes pb-mark { from { stroke-dashoffset: 46; } to { stroke-dashoffset: 0; } }
+@media (prefers-reduced-motion: reduce) { .pb-tick-ring, .pb-tick-mark { animation: none; } }
+.pb-tick + .pb-title { margin-top: clamp(14px, 1.4vw, 20px); }

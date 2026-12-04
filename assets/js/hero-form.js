@@ -2,6 +2,7 @@
  * Booking form shown directly in the homepage hero (#hero-book).
  *   - Same fields and checks as the "Book home collection" popup.
  *   - The submit is a demo (no backend yet): replace submitForm() with a real request.
+ *   - After a successful submit the visitor is sent to the thank-you page (THANK_YOU_URL below).
  *   - While the hero form is on screen, any "#book" link focuses it instead of opening the popup;
  *     further down the page those links still open the popup (assets/js/booking-modal.js).
  * Include this file BEFORE booking-modal.js so it can handle the click first.
@@ -11,9 +12,7 @@
   if (!card) return;
   const form = card.querySelector('[data-hb-form]');
   const submitBtn = card.querySelector('[data-hb-submit]');
-  const formView = card.querySelector('[data-hb-view="form"]');
-  const doneView = card.querySelector('[data-hb-view="done"]');
-  const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const THANK_YOU_URL = 'thank-you.html';
   let busy = false;
 
   /* ---------- Validation ---------- */
@@ -53,39 +52,32 @@
   // Replace this with a real request (fetch to your endpoint) when the backend is ready.
   function submitForm() { return new Promise((resolve) => setTimeout(resolve, 800)); }
 
-  function showDone() {
-    formView.hidden = true;
-    doneView.hidden = false;
-    const ring = doneView.querySelector('[data-hb-ring]');
-    const tick = doneView.querySelector('[data-hb-tick]');
-    if (window.gsap && !reduce) {
-      const rl = ring.getTotalLength(), tl = tick.getTotalLength();
-      gsap.fromTo(doneView, { autoAlpha: 0, y: 14 }, { autoAlpha: 1, y: 0, duration: 0.45, ease: 'power3.out', clearProps: 'opacity,visibility,transform' });
-      gsap.fromTo(ring, { strokeDasharray: rl, strokeDashoffset: rl }, { strokeDashoffset: 0, duration: 0.7, ease: 'power2.out' });
-      gsap.fromTo(tick, { strokeDasharray: tl, strokeDashoffset: tl }, { strokeDashoffset: 0, duration: 0.45, delay: 0.5, ease: 'power2.out' });
-    }
-    doneView.focus({ preventScroll: true });
-  }
-
   form.addEventListener('submit', async (e) => {
     e.preventDefault();
     if (busy || !validate()) return;
     busy = true;
     submitBtn.disabled = true;
     submitBtn.textContent = 'Submitting…';
-    await submitForm();
-    showDone();
+    try {
+      await submitForm();
+    } catch (err) {
+      // Request failed: let the visitor try again instead of leaving the page
+      busy = false;
+      submitBtn.disabled = false;
+      submitBtn.textContent = 'Submit';
+      return;
+    }
+    window.location.assign(THANK_YOU_URL);
   });
 
-  card.querySelector('[data-hb-again]').addEventListener('click', () => {
+  // Coming back with the browser's Back button: show a fresh, usable form
+  window.addEventListener('pageshow', (e) => {
+    if (!e.persisted) return;
     form.reset();
     clearErrors();
     busy = false;
     submitBtn.disabled = false;
     submitBtn.textContent = 'Submit';
-    doneView.hidden = true;
-    formView.hidden = false;
-    form.elements.name.focus({ preventScroll: true });
   });
 
   /* ---------- "#book" links: focus this form while it is on screen ---------- */
@@ -95,8 +87,7 @@
     return vis > r.height * 0.5;
   }
   function focusForm() {
-    const target = doneView.hidden ? form.elements.name : doneView;
-    target.focus({ preventScroll: true });
+    form.elements.name.focus({ preventScroll: true });
   }
 
   document.addEventListener('click', (e) => {

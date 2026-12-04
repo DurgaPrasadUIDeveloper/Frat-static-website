@@ -1,0 +1,332 @@
+<div id="frat-faq-samples">
+<style>
+#frat-faq-samples { color-scheme:light dark; }
+#frat-faq-samples * { box-sizing:border-box; }
+#frat-faq-samples [hidden] { display:none !important; }
+#frat-faq-samples .fq {
+  --page:light-dark(#f5f0e6,#2b2520); --paper:light-dark(#fffaf2,#393029); --ink:light-dark(#2f241c,#fff0e1);
+  --mute:light-dark(#645347,#e0c9b6); --line:light-dark(#e2d4c3,#665346); --accent:light-dark(#8c412a,#ffc2a1);
+  --selected:light-dark(#f2e4d5,#4c382f); --radius:16px;
+  font:14px/1.55 "Segoe UI",system-ui,sans-serif; color:var(--ink); background:var(--page);
+  border-radius:24px; overflow:hidden; min-height:692px;
+}
+#frat-faq-samples :is(h1,h2,p) { margin:0; }
+#frat-faq-samples h1 { font:500 clamp(32px,6vw,62px)/.96 Georgia,serif; letter-spacing:-.052em; text-wrap:balance; }
+#frat-faq-samples h2 { font-size:17px; line-height:1.25; letter-spacing:-.02em; }
+#frat-faq-samples .fq-hero { padding:clamp(23px,5vw,54px); display:grid; gap:23px; }
+#frat-faq-samples .fq-hero-copy { display:grid; gap:13px; }
+#frat-faq-samples .fq-kicker, #frat-faq-samples .fq-count { color:var(--accent); font-size:11px; font-weight:740; letter-spacing:.13em; text-transform:uppercase; }
+#frat-faq-samples .fq-kicker span { margin-inline:4px; opacity:.65; }
+#frat-faq-samples .fq-search { display:grid; gap:5px; width:100%; font-weight:650; font-size:13px; }
+#frat-faq-samples .fq-search input { min-width:0; width:100%; padding:11px 15px; border:1px solid var(--line); border-radius:var(--radius); background:var(--paper); color:var(--ink); font:inherit; font-size:16px; font-weight:400; min-height:48px; }
+#frat-faq-samples input::placeholder { color:var(--mute); opacity:1; }
+#frat-faq-samples .fq-content { padding:23px clamp(16px,4vw,44px) 28px; }
+#frat-faq-samples .fq-results { min-width:0; }
+#frat-faq-samples .fq-list { display:grid; gap:8px; margin-top:9px; }
+#frat-faq-samples :is(button,summary) { font:inherit; color:inherit; }
+#frat-faq-samples .fq-question { min-width:0; border:1px solid var(--line); background:var(--paper); border-radius:var(--radius); }
+#frat-faq-samples :is(summary,button.fq-question) { text-align:left; list-style:none; display:flex; align-items:center; justify-content:space-between; gap:10px; padding:11px 14px; min-height:46px; font-weight:650; line-height:1.27; overflow-wrap:anywhere; }
+#frat-faq-samples summary::-webkit-details-marker { display:none; }
+#frat-faq-samples summary > span { color:var(--accent); width:20px; flex:none; text-align:center; }
+#frat-faq-samples summary > span::before { content:"+"; font-size:19px; font-weight:400; }
+#frat-faq-samples details[open] summary > span::before { content:"−"; }
+#frat-faq-samples .fq-answer { color:var(--mute); overflow-wrap:anywhere; }
+#frat-faq-samples details .fq-answer { padding:0 14px 14px; }
+#frat-faq-samples .fq-answer p + p { margin-top:8px; }
+#frat-faq-samples .fq-pager { display:flex; align-items:center; justify-content:space-between; gap:5px; margin-top:11px; color:var(--mute); font-size:12px; }
+#frat-faq-samples .fq-pager button, #frat-faq-samples .fq-topics button { border:1px solid var(--line); background:var(--paper); border-radius:10px; min-height:44px; padding:5px 9px; }
+#frat-faq-samples button:disabled { opacity:.48; }
+#frat-faq-samples button:not(:disabled):hover, #frat-faq-samples summary:hover { background:var(--selected); border-radius:var(--radius); }
+#frat-faq-samples .fq-empty { padding:20px 0; color:var(--mute); }
+#frat-faq-samples .fq-editorial .fq-hero {
+  text-align:center; justify-items:center; background:radial-gradient(ellipse at 90% 0%,#634b2e,transparent 70%),#30241d; color:#fff4e4;
+}
+#frat-faq-samples .fq-editorial .fq-kicker { color:#ffd39d; }
+#frat-faq-samples .fq-editorial .fq-search, #frat-faq-samples .fq-editorial .fq-content { max-width:640px; margin-inline:auto; }
+#frat-faq-samples .fq-editorial .fq-search input { border-radius:99px; }
+
+#frat-faq-samples .fq-topics.fq, #frat-faq-samples .fq[data-mode="topics"] {
+  --page:light-dark(#edf1e7,#223028); --paper:light-dark(#fbfdf6,#304138); --ink:light-dark(#21352a,#f1faec);
+  --mute:light-dark(#4b6052,#d3e3d5); --line:light-dark(#ced9ca,#597261); --accent:light-dark(#285c44,#b8e9c8);
+  --selected:light-dark(#e0eadb,#3d5747); --radius:12px;
+}
+#frat-faq-samples .fq[data-mode="topics"] .fq-hero { grid-template-columns:minmax(0,1.45fr) minmax(0,1fr); align-items:end; border-bottom:1px solid var(--line); background:var(--selected); }
+#frat-faq-samples .fq[data-mode="topics"] h1 { max-width:11ch; text-wrap:initial; }
+#frat-faq-samples .fq[data-mode="topics"] .fq-content { display:grid; grid-template-columns:minmax(165px,.72fr) minmax(0,2fr); gap:22px; }
+#frat-faq-samples aside.fq-topics { min-width:0; align-self:start; display:grid; gap:5px; border:1px solid var(--line); border-radius:var(--radius); padding:10px; background:var(--paper); }
+#frat-faq-samples aside.fq-topics h2 { margin:5px 5px 7px; }
+#frat-faq-samples aside.fq-topics button { display:flex; justify-content:space-between; align-items:center; gap:5px; text-align:left; border-color:transparent; }
+#frat-faq-samples aside.fq-topics button[aria-pressed="true"] { background:var(--selected); border-color:var(--line); font-weight:650; }
+#frat-faq-samples aside.fq-topics small { color:var(--mute); }
+
+#frat-faq-samples .fq-desk {
+  --page:light-dark(#f1eef1,#2b2735); --paper:light-dark(#fffcff,#3a3347); --ink:light-dark(#322840,#fcf0ff);
+  --mute:light-dark(#65576e,#e4d6e6); --line:light-dark(#ded4e3,#6b5476); --accent:light-dark(#684575,#f3c5fd);
+  --selected:light-dark(#eadcef,#4e3c5b); --radius:13px;
+}
+#frat-faq-samples .fq-desk .fq-hero { padding-bottom:21px; }
+#frat-faq-samples .fq-desk .fq-search { max-width:510px; }
+#frat-faq-samples .fq-desk .fq-reader { display:grid; grid-template-columns:minmax(0,.95fr) minmax(0,1.28fr); gap:16px; }
+#frat-faq-samples .fq-desk button.fq-question[aria-pressed="true"] { background:var(--selected); border-color:var(--accent); }
+#frat-faq-samples .fq-desk .fq-question span { color:var(--accent); }
+#frat-faq-samples .fq-reading { min-width:0; display:grid; gap:11px; align-content:start; align-self:start; padding:20px; border:1px solid var(--line); border-radius:var(--radius); background:var(--paper); }
+#frat-faq-samples .fq-reading h2 { font:500 clamp(22px,3vw,34px)/1.08 Georgia,serif; overflow-wrap:anywhere; }
+@media (max-width:620px) {
+  #frat-faq-samples .fq { min-height:0; }
+  #frat-faq-samples .fq[data-mode="topics"] :is(.fq-hero,.fq-content), #frat-faq-samples .fq-desk .fq-reader { grid-template-columns:1fr; gap:12px; }
+  #frat-faq-samples .fq[data-mode="topics"] h1 { max-width:none; }
+  #frat-faq-samples aside.fq-topics { grid-template-columns:repeat(2,minmax(0,1fr)); }
+  #frat-faq-samples aside.fq-topics h2 { grid-column:1/-1; }
+  #frat-faq-samples .fq-reading { margin-block-start:4px; }
+}
+</style>
+<div class="viz-carousel" aria-label="FRAT FAQ design samples">
+<section data-variant="Ivory Editorial">
+<div class="fq fq-editorial" data-mode="editorial" aria-label="Ivory Editorial styling">
+  <header class="fq-hero">
+    <div class="fq-hero-copy"><p class="fq-kicker">FRAT Test <span> / </span> FAQ</p><h1>Frequently asked questions</h1><p>Everything about the FRAT test, in one place.</p></div>
+    <label class="fq-search"><span>Search questions</span><input type="search" placeholder="Try cost, results, or children"></label>
+  </header>
+  <div class="fq-content">
+    
+    <div class="fq-reader">
+      <div class="fq-results">
+        <p class="fq-count" role="status">29 questions</p>
+        <div class="fq-list"><details class="fq-question" data-item="0" data-group="0"><summary class="cursor-interaction">What is the FRAT test for?<span aria-hidden="true"></span></summary><div class="fq-answer"><p>The FRAT test (Folate Receptor Autoantibody Test) is a blood test that screens blocking and binding autoantibodies. These antibodies may affect how folate reaches the brain and cerebrospinal fluid (CSF).</p></div></details>
+<details class="fq-question" data-item="1" data-group="1"><summary class="cursor-interaction">How can I get a FRAT test?<span aria-hidden="true"></span></summary><div class="fq-answer"><p>If you are searching for FRAT test in Hyderabad, you can book Mr. Yoda's FRAT test and opt for a blood sample home collection. Or order a FRAT test kit if you are ordering from elsewhere in India.</p></div></details>
+<details class="fq-question" data-item="2" data-group="3"><summary class="cursor-interaction">What to do if a FRAT test is positive?<span aria-hidden="true"></span></summary><div class="fq-answer"><p>A positive FRAT test may signal folate transport issues. These may be linked to developmental concerns. Consult your doctor to understand the risks and next steps.</p></div></details>
+<details class="fq-question" data-item="3" data-group="0"><summary class="cursor-interaction">Why Does the FRAT Test matter?<span aria-hidden="true"></span></summary><div class="fq-answer"><p>Developmental delays, autism-related concerns, and certain pregnancy complications may need further evaluation. The FRAT test checks for antibodies that may affect folate transport, helping doctors guide the next steps.</p></div></details>
+<details class="fq-question" data-item="4" data-group="4"><summary class="cursor-interaction">Who Should Get the FRAT Test Done?<span aria-hidden="true"></span></summary><div class="fq-answer"><p>The FRAT test is recommended for women facing fertility issues, pregnancy loss, or children with signs of autism or developmental delays.</p></div></details>
+<details class="fq-question" data-item="5" data-group="0"><summary class="cursor-interaction">Is FRAT testing FDA-approved?<span aria-hidden="true"></span></summary><div class="fq-answer"><p>The FRAT test is a specialized folate receptor antibody test. While widely used, FDA approval varies by region; check with your FRAT test lab.</p></div></details>
+<details class="fq-question" data-item="6" data-group="1"><summary class="cursor-interaction">How do I Request a Test Kit?<span aria-hidden="true"></span></summary><div class="fq-answer"><p>You can order a FRAT test kit online from the Mr. Yoda website or mobile app.</p></div></details>
+<details class="fq-question" data-item="7" data-group="3"><summary class="cursor-interaction">How long does it take to get my test results?<span aria-hidden="true"></span></summary><div class="fq-answer"><p>The reports for FRAT IgG test are delivered by Mr. Yoda in 7 to 10 days.</p></div></details>
+<details class="fq-question" data-item="8" data-group="2"><summary class="cursor-interaction">How Is the FRAT Test Done?<span aria-hidden="true"></span></summary><div class="fq-answer"><p>A simple blood sample is taken to detect folate receptor autoantibodies affecting cellular folate uptake.</p></div></details>
+<details class="fq-question" data-item="9" data-group="1"><summary class="cursor-interaction">Why Choose Mr. Yoda for Your FRAT Test Kit?<span aria-hidden="true"></span></summary><div class="fq-answer"><p>Mr. Yoda offers expert laboratory testing, transparent FRAT test pricing and convenient doorstep sample collection.</p></div></details>
+<details class="fq-question" data-item="10" data-group="0"><summary class="cursor-interaction">What is a FRAT Test Kit?<span aria-hidden="true"></span></summary><div class="fq-answer"><p>A FRAT test kit is used to collect blood samples for the folate receptor autoantibody test. Mr. Yoda offers Pan-India delivery of test kits.</p></div></details>
+<details class="fq-question" data-item="11" data-group="3"><summary class="cursor-interaction">What is the turnaround time for FRAT Test results?<span aria-hidden="true"></span></summary><div class="fq-answer"><p>Mr. Yoda typically delivers FRAT test reports within 7 to 10 days of sample collection.</p></div></details>
+<details class="fq-question" data-item="12" data-group="2"><summary class="cursor-interaction">Is any special preparation required before the FRAT Test blood draw?<span aria-hidden="true"></span></summary><div class="fq-answer"><p>No fasting is needed for a FRAT blood test. Follow any additional instructions provided by your doctor or phlebotomist before sample collection.</p></div></details>
+<details class="fq-question" data-item="13" data-group="0"><summary class="cursor-interaction">What conditions can the FRAT Test help diagnose?<span aria-hidden="true"></span></summary><div class="fq-answer"><p>The FRAT test helps assess autism risk, infertility, neural defects and delays linked to folate receptor autoantibodies.</p></div></details>
+<details class="fq-question" data-item="14" data-group="1"><summary class="cursor-interaction">How much does a FRAT test cost?<span aria-hidden="true"></span></summary><div class="fq-answer"><p>The FRAT test price varies depending on location and the lab. Mr. Yoda offers the FRAT IgG test ₹12,999/- onwards.</p></div></details>
+<details class="fq-question" data-item="15" data-group="0"><summary class="cursor-interaction">What is a FRAT test?<span aria-hidden="true"></span></summary><div class="fq-answer"><p>The FRAT test (Folate Receptor Autoantibody Test) checks antibodies blocking folate absorption, impacting brain and fetal development.</p></div></details>
+<details class="fq-question" data-item="16" data-group="4"><summary class="cursor-interaction">Who should consider a FRAT test?<span aria-hidden="true"></span></summary><div class="fq-answer"><p>Women with fertility concerns, parents evaluating autism risk, or patients needing infertility blood tests for women should consider it.</p></div></details>
+<details class="fq-question" data-item="17" data-group="0"><summary class="cursor-interaction">Is the FRAT test used to diagnose autism?<span aria-hidden="true"></span></summary><div class="fq-answer"><p>The FRAT test in autism is supportive, not diagnostic. It helps identify folate-related risks in neurodevelopmental conditions.</p></div></details>
+<details class="fq-question" data-item="18" data-group="3"><summary class="cursor-interaction">What does a positive FRAT test mean?<span aria-hidden="true"></span></summary><div class="fq-answer"><p>A positive FRAT test indicates folate transport issues, requiring treatment to support brain function and pregnancy outcomes.</p></div></details>
+<details class="fq-question" data-item="19" data-group="1"><summary class="cursor-interaction">What is the cost of a FRAT test in India?<span aria-hidden="true"></span></summary><div class="fq-answer"><p>Mr. Yoda offers FRAT (Folate Receptor Autoantibody Test) IgG test for ₹12,999/-.</p></div></details>
+<details class="fq-question" data-item="20" data-group="2"><summary class="cursor-interaction">How is the FRAT test performed?<span aria-hidden="true"></span></summary><div class="fq-answer"><p>The FRAT blood test involves a simple blood draw, analyzed for folate receptor autoantibodies.</p></div></details>
+<details class="fq-question" data-item="21" data-group="2"><summary class="cursor-interaction">Is the FRAT test safe for children?<span aria-hidden="true"></span></summary><div class="fq-answer"><p>Yes, the FRAT test is a safe blood test used in children for autism and developmental risk evaluation.</p></div></details>
+<details class="fq-question" data-item="22" data-group="4"><summary class="cursor-interaction">What symptoms indicate the need for a FRAT test?<span aria-hidden="true"></span></summary><div class="fq-answer"><p>Developmental delays, fertility issues, pregnancy loss or suspected folate deficiency may require a FRAT test.</p></div></details>
+<details class="fq-question" data-item="23" data-group="0"><summary class="cursor-interaction">Can folate deficiency affect brain development?<span aria-hidden="true"></span></summary><div class="fq-answer"><p>Yes, low folate impacts brain growth. The folate receptor antibody test helps detect transport issues early.</p></div></details>
+<details class="fq-question" data-item="24" data-group="0"><summary class="cursor-interaction">What is the difference between the FRAT test and autism screening?<span aria-hidden="true"></span></summary><div class="fq-answer"><p>The FRAT test checks folate antibodies affecting development in case of autism, pregnancy, and depression. Autism screening assesses behavior and development.</p></div></details>
+<details class="fq-question" data-item="25" data-group="1"><summary class="cursor-interaction">Where can I get a FRAT test in India?<span aria-hidden="true"></span></summary><div class="fq-answer"><p>Mr. Yoda offers FRAT IgG test with both home sample collection and test kits.</p></div></details>
+<details class="fq-question" data-item="26" data-group="0"><summary class="cursor-interaction">What are folate receptor antibodies?<span aria-hidden="true"></span></summary><div class="fq-answer"><p>They are immune proteins blocking folate transport. Detected via a folate receptor autoantibody test or FRAT test.</p></div></details>
+<details class="fq-question" data-item="27" data-group="0"><summary class="cursor-interaction">What are the benefits of an FRAT test?<span aria-hidden="true"></span></summary><div class="fq-answer"><p>The FRAT test enables early detection of folate issues, supports fertility care and aids in FRAT test autism risk assessment.</p></div></details>
+<details class="fq-question" data-item="28" data-group="3"><summary class="cursor-interaction">How long does it take to complete the FRAT test?<span aria-hidden="true"></span></summary><div class="fq-answer"><p>The blood sample collection for the FRAT test is usually completed within 15-20 minutes.</p></div></details></div>
+        <p class="fq-empty" hidden>No questions match your search.</p>
+        <div class="fq-pager" aria-label="Question pages"><button type="button" class="cursor-interaction" data-prev>← Previous</button><span></span><button type="button" class="cursor-interaction" data-next>Next →</button></div>
+      </div>
+      
+    </div>
+  </div>
+</div>
+</section>
+<section data-variant="Topic Guide" hidden>
+<div class="fq fq-topics" data-mode="topics" aria-label="Topic Guide styling">
+  <header class="fq-hero">
+    <div class="fq-hero-copy"><p class="fq-kicker">FRAT Test <span> / </span> FAQ</p><h1>Frequently asked questions</h1><p>Everything about the FRAT test, in one place.</p></div>
+    <label class="fq-search"><span>Search questions</span><input type="search" placeholder="Try cost, results, or children"></label>
+  </header>
+  <div class="fq-content">
+    <aside class="fq-topics" aria-label="FAQ topics"><h2>Browse by topic</h2><button type="button" class="cursor-interaction" data-topic="-1" aria-pressed="true"><span>All questions</span><small>29</small></button><button type="button" class="cursor-interaction" data-topic="0" aria-pressed="false"><span>About the test</span><small>11</small></button><button type="button" class="cursor-interaction" data-topic="1" aria-pressed="false"><span>Booking and cost</span><small>6</small></button><button type="button" class="cursor-interaction" data-topic="2" aria-pressed="false"><span>Collection and preparation</span><small>4</small></button><button type="button" class="cursor-interaction" data-topic="3" aria-pressed="false"><span>Results and next steps</span><small>5</small></button><button type="button" class="cursor-interaction" data-topic="4" aria-pressed="false"><span>Who should consider it</span><small>3</small></button></aside>
+    <div class="fq-reader">
+      <div class="fq-results">
+        <p class="fq-count" role="status">29 questions</p>
+        <div class="fq-list"><details class="fq-question" data-item="0" data-group="0"><summary class="cursor-interaction">What is the FRAT test for?<span aria-hidden="true"></span></summary><div class="fq-answer"><p>The FRAT test (Folate Receptor Autoantibody Test) is a blood test that screens blocking and binding autoantibodies. These antibodies may affect how folate reaches the brain and cerebrospinal fluid (CSF).</p></div></details>
+<details class="fq-question" data-item="1" data-group="1"><summary class="cursor-interaction">How can I get a FRAT test?<span aria-hidden="true"></span></summary><div class="fq-answer"><p>If you are searching for FRAT test in Hyderabad, you can book Mr. Yoda's FRAT test and opt for a blood sample home collection. Or order a FRAT test kit if you are ordering from elsewhere in India.</p></div></details>
+<details class="fq-question" data-item="2" data-group="3"><summary class="cursor-interaction">What to do if a FRAT test is positive?<span aria-hidden="true"></span></summary><div class="fq-answer"><p>A positive FRAT test may signal folate transport issues. These may be linked to developmental concerns. Consult your doctor to understand the risks and next steps.</p></div></details>
+<details class="fq-question" data-item="3" data-group="0"><summary class="cursor-interaction">Why Does the FRAT Test matter?<span aria-hidden="true"></span></summary><div class="fq-answer"><p>Developmental delays, autism-related concerns, and certain pregnancy complications may need further evaluation. The FRAT test checks for antibodies that may affect folate transport, helping doctors guide the next steps.</p></div></details>
+<details class="fq-question" data-item="4" data-group="4"><summary class="cursor-interaction">Who Should Get the FRAT Test Done?<span aria-hidden="true"></span></summary><div class="fq-answer"><p>The FRAT test is recommended for women facing fertility issues, pregnancy loss, or children with signs of autism or developmental delays.</p></div></details>
+<details class="fq-question" data-item="5" data-group="0"><summary class="cursor-interaction">Is FRAT testing FDA-approved?<span aria-hidden="true"></span></summary><div class="fq-answer"><p>The FRAT test is a specialized folate receptor antibody test. While widely used, FDA approval varies by region; check with your FRAT test lab.</p></div></details>
+<details class="fq-question" data-item="6" data-group="1"><summary class="cursor-interaction">How do I Request a Test Kit?<span aria-hidden="true"></span></summary><div class="fq-answer"><p>You can order a FRAT test kit online from the Mr. Yoda website or mobile app.</p></div></details>
+<details class="fq-question" data-item="7" data-group="3"><summary class="cursor-interaction">How long does it take to get my test results?<span aria-hidden="true"></span></summary><div class="fq-answer"><p>The reports for FRAT IgG test are delivered by Mr. Yoda in 7 to 10 days.</p></div></details>
+<details class="fq-question" data-item="8" data-group="2"><summary class="cursor-interaction">How Is the FRAT Test Done?<span aria-hidden="true"></span></summary><div class="fq-answer"><p>A simple blood sample is taken to detect folate receptor autoantibodies affecting cellular folate uptake.</p></div></details>
+<details class="fq-question" data-item="9" data-group="1"><summary class="cursor-interaction">Why Choose Mr. Yoda for Your FRAT Test Kit?<span aria-hidden="true"></span></summary><div class="fq-answer"><p>Mr. Yoda offers expert laboratory testing, transparent FRAT test pricing and convenient doorstep sample collection.</p></div></details>
+<details class="fq-question" data-item="10" data-group="0"><summary class="cursor-interaction">What is a FRAT Test Kit?<span aria-hidden="true"></span></summary><div class="fq-answer"><p>A FRAT test kit is used to collect blood samples for the folate receptor autoantibody test. Mr. Yoda offers Pan-India delivery of test kits.</p></div></details>
+<details class="fq-question" data-item="11" data-group="3"><summary class="cursor-interaction">What is the turnaround time for FRAT Test results?<span aria-hidden="true"></span></summary><div class="fq-answer"><p>Mr. Yoda typically delivers FRAT test reports within 7 to 10 days of sample collection.</p></div></details>
+<details class="fq-question" data-item="12" data-group="2"><summary class="cursor-interaction">Is any special preparation required before the FRAT Test blood draw?<span aria-hidden="true"></span></summary><div class="fq-answer"><p>No fasting is needed for a FRAT blood test. Follow any additional instructions provided by your doctor or phlebotomist before sample collection.</p></div></details>
+<details class="fq-question" data-item="13" data-group="0"><summary class="cursor-interaction">What conditions can the FRAT Test help diagnose?<span aria-hidden="true"></span></summary><div class="fq-answer"><p>The FRAT test helps assess autism risk, infertility, neural defects and delays linked to folate receptor autoantibodies.</p></div></details>
+<details class="fq-question" data-item="14" data-group="1"><summary class="cursor-interaction">How much does a FRAT test cost?<span aria-hidden="true"></span></summary><div class="fq-answer"><p>The FRAT test price varies depending on location and the lab. Mr. Yoda offers the FRAT IgG test ₹12,999/- onwards.</p></div></details>
+<details class="fq-question" data-item="15" data-group="0"><summary class="cursor-interaction">What is a FRAT test?<span aria-hidden="true"></span></summary><div class="fq-answer"><p>The FRAT test (Folate Receptor Autoantibody Test) checks antibodies blocking folate absorption, impacting brain and fetal development.</p></div></details>
+<details class="fq-question" data-item="16" data-group="4"><summary class="cursor-interaction">Who should consider a FRAT test?<span aria-hidden="true"></span></summary><div class="fq-answer"><p>Women with fertility concerns, parents evaluating autism risk, or patients needing infertility blood tests for women should consider it.</p></div></details>
+<details class="fq-question" data-item="17" data-group="0"><summary class="cursor-interaction">Is the FRAT test used to diagnose autism?<span aria-hidden="true"></span></summary><div class="fq-answer"><p>The FRAT test in autism is supportive, not diagnostic. It helps identify folate-related risks in neurodevelopmental conditions.</p></div></details>
+<details class="fq-question" data-item="18" data-group="3"><summary class="cursor-interaction">What does a positive FRAT test mean?<span aria-hidden="true"></span></summary><div class="fq-answer"><p>A positive FRAT test indicates folate transport issues, requiring treatment to support brain function and pregnancy outcomes.</p></div></details>
+<details class="fq-question" data-item="19" data-group="1"><summary class="cursor-interaction">What is the cost of a FRAT test in India?<span aria-hidden="true"></span></summary><div class="fq-answer"><p>Mr. Yoda offers FRAT (Folate Receptor Autoantibody Test) IgG test for ₹12,999/-.</p></div></details>
+<details class="fq-question" data-item="20" data-group="2"><summary class="cursor-interaction">How is the FRAT test performed?<span aria-hidden="true"></span></summary><div class="fq-answer"><p>The FRAT blood test involves a simple blood draw, analyzed for folate receptor autoantibodies.</p></div></details>
+<details class="fq-question" data-item="21" data-group="2"><summary class="cursor-interaction">Is the FRAT test safe for children?<span aria-hidden="true"></span></summary><div class="fq-answer"><p>Yes, the FRAT test is a safe blood test used in children for autism and developmental risk evaluation.</p></div></details>
+<details class="fq-question" data-item="22" data-group="4"><summary class="cursor-interaction">What symptoms indicate the need for a FRAT test?<span aria-hidden="true"></span></summary><div class="fq-answer"><p>Developmental delays, fertility issues, pregnancy loss or suspected folate deficiency may require a FRAT test.</p></div></details>
+<details class="fq-question" data-item="23" data-group="0"><summary class="cursor-interaction">Can folate deficiency affect brain development?<span aria-hidden="true"></span></summary><div class="fq-answer"><p>Yes, low folate impacts brain growth. The folate receptor antibody test helps detect transport issues early.</p></div></details>
+<details class="fq-question" data-item="24" data-group="0"><summary class="cursor-interaction">What is the difference between the FRAT test and autism screening?<span aria-hidden="true"></span></summary><div class="fq-answer"><p>The FRAT test checks folate antibodies affecting development in case of autism, pregnancy, and depression. Autism screening assesses behavior and development.</p></div></details>
+<details class="fq-question" data-item="25" data-group="1"><summary class="cursor-interaction">Where can I get a FRAT test in India?<span aria-hidden="true"></span></summary><div class="fq-answer"><p>Mr. Yoda offers FRAT IgG test with both home sample collection and test kits.</p></div></details>
+<details class="fq-question" data-item="26" data-group="0"><summary class="cursor-interaction">What are folate receptor antibodies?<span aria-hidden="true"></span></summary><div class="fq-answer"><p>They are immune proteins blocking folate transport. Detected via a folate receptor autoantibody test or FRAT test.</p></div></details>
+<details class="fq-question" data-item="27" data-group="0"><summary class="cursor-interaction">What are the benefits of an FRAT test?<span aria-hidden="true"></span></summary><div class="fq-answer"><p>The FRAT test enables early detection of folate issues, supports fertility care and aids in FRAT test autism risk assessment.</p></div></details>
+<details class="fq-question" data-item="28" data-group="3"><summary class="cursor-interaction">How long does it take to complete the FRAT test?<span aria-hidden="true"></span></summary><div class="fq-answer"><p>The blood sample collection for the FRAT test is usually completed within 15-20 minutes.</p></div></details></div>
+        <p class="fq-empty" hidden>No questions match your search.</p>
+        <div class="fq-pager" aria-label="Question pages"><button type="button" class="cursor-interaction" data-prev>← Previous</button><span></span><button type="button" class="cursor-interaction" data-next>Next →</button></div>
+      </div>
+      
+    </div>
+  </div>
+</div>
+</section>
+<section data-variant="Answer Desk" hidden>
+<div class="fq fq-desk" data-mode="desk" aria-label="Answer Desk styling">
+  <header class="fq-hero">
+    <div class="fq-hero-copy"><p class="fq-kicker">FRAT Test <span> / </span> FAQ</p><h1>Frequently asked questions</h1><p>Everything about the FRAT test, in one place.</p></div>
+    <label class="fq-search"><span>Search questions</span><input type="search" placeholder="Try cost, results, or children"></label>
+  </header>
+  <div class="fq-content">
+    
+    <div class="fq-reader">
+      <div class="fq-results">
+        <p class="fq-count" role="status">29 questions</p>
+        <div class="fq-list"><button type="button" class="fq-question cursor-interaction" data-item="0" data-group="0" aria-pressed="false">What is the FRAT test for?<span aria-hidden="true">↗</span></button>
+<button type="button" class="fq-question cursor-interaction" data-item="1" data-group="1" aria-pressed="false">How can I get a FRAT test?<span aria-hidden="true">↗</span></button>
+<button type="button" class="fq-question cursor-interaction" data-item="2" data-group="3" aria-pressed="false">What to do if a FRAT test is positive?<span aria-hidden="true">↗</span></button>
+<button type="button" class="fq-question cursor-interaction" data-item="3" data-group="0" aria-pressed="false">Why Does the FRAT Test matter?<span aria-hidden="true">↗</span></button>
+<button type="button" class="fq-question cursor-interaction" data-item="4" data-group="4" aria-pressed="false">Who Should Get the FRAT Test Done?<span aria-hidden="true">↗</span></button>
+<button type="button" class="fq-question cursor-interaction" data-item="5" data-group="0" aria-pressed="false">Is FRAT testing FDA-approved?<span aria-hidden="true">↗</span></button>
+<button type="button" class="fq-question cursor-interaction" data-item="6" data-group="1" aria-pressed="false">How do I Request a Test Kit?<span aria-hidden="true">↗</span></button>
+<button type="button" class="fq-question cursor-interaction" data-item="7" data-group="3" aria-pressed="false">How long does it take to get my test results?<span aria-hidden="true">↗</span></button>
+<button type="button" class="fq-question cursor-interaction" data-item="8" data-group="2" aria-pressed="false">How Is the FRAT Test Done?<span aria-hidden="true">↗</span></button>
+<button type="button" class="fq-question cursor-interaction" data-item="9" data-group="1" aria-pressed="false">Why Choose Mr. Yoda for Your FRAT Test Kit?<span aria-hidden="true">↗</span></button>
+<button type="button" class="fq-question cursor-interaction" data-item="10" data-group="0" aria-pressed="false">What is a FRAT Test Kit?<span aria-hidden="true">↗</span></button>
+<button type="button" class="fq-question cursor-interaction" data-item="11" data-group="3" aria-pressed="false">What is the turnaround time for FRAT Test results?<span aria-hidden="true">↗</span></button>
+<button type="button" class="fq-question cursor-interaction" data-item="12" data-group="2" aria-pressed="false">Is any special preparation required before the FRAT Test blood draw?<span aria-hidden="true">↗</span></button>
+<button type="button" class="fq-question cursor-interaction" data-item="13" data-group="0" aria-pressed="false">What conditions can the FRAT Test help diagnose?<span aria-hidden="true">↗</span></button>
+<button type="button" class="fq-question cursor-interaction" data-item="14" data-group="1" aria-pressed="false">How much does a FRAT test cost?<span aria-hidden="true">↗</span></button>
+<button type="button" class="fq-question cursor-interaction" data-item="15" data-group="0" aria-pressed="false">What is a FRAT test?<span aria-hidden="true">↗</span></button>
+<button type="button" class="fq-question cursor-interaction" data-item="16" data-group="4" aria-pressed="false">Who should consider a FRAT test?<span aria-hidden="true">↗</span></button>
+<button type="button" class="fq-question cursor-interaction" data-item="17" data-group="0" aria-pressed="false">Is the FRAT test used to diagnose autism?<span aria-hidden="true">↗</span></button>
+<button type="button" class="fq-question cursor-interaction" data-item="18" data-group="3" aria-pressed="false">What does a positive FRAT test mean?<span aria-hidden="true">↗</span></button>
+<button type="button" class="fq-question cursor-interaction" data-item="19" data-group="1" aria-pressed="false">What is the cost of a FRAT test in India?<span aria-hidden="true">↗</span></button>
+<button type="button" class="fq-question cursor-interaction" data-item="20" data-group="2" aria-pressed="false">How is the FRAT test performed?<span aria-hidden="true">↗</span></button>
+<button type="button" class="fq-question cursor-interaction" data-item="21" data-group="2" aria-pressed="false">Is the FRAT test safe for children?<span aria-hidden="true">↗</span></button>
+<button type="button" class="fq-question cursor-interaction" data-item="22" data-group="4" aria-pressed="false">What symptoms indicate the need for a FRAT test?<span aria-hidden="true">↗</span></button>
+<button type="button" class="fq-question cursor-interaction" data-item="23" data-group="0" aria-pressed="false">Can folate deficiency affect brain development?<span aria-hidden="true">↗</span></button>
+<button type="button" class="fq-question cursor-interaction" data-item="24" data-group="0" aria-pressed="false">What is the difference between the FRAT test and autism screening?<span aria-hidden="true">↗</span></button>
+<button type="button" class="fq-question cursor-interaction" data-item="25" data-group="1" aria-pressed="false">Where can I get a FRAT test in India?<span aria-hidden="true">↗</span></button>
+<button type="button" class="fq-question cursor-interaction" data-item="26" data-group="0" aria-pressed="false">What are folate receptor antibodies?<span aria-hidden="true">↗</span></button>
+<button type="button" class="fq-question cursor-interaction" data-item="27" data-group="0" aria-pressed="false">What are the benefits of an FRAT test?<span aria-hidden="true">↗</span></button>
+<button type="button" class="fq-question cursor-interaction" data-item="28" data-group="3" aria-pressed="false">How long does it take to complete the FRAT test?<span aria-hidden="true">↗</span></button></div>
+        <p class="fq-empty" hidden>No questions match your search.</p>
+        <div class="fq-pager" aria-label="Question pages"><button type="button" class="cursor-interaction" data-prev>← Previous</button><span></span><button type="button" class="cursor-interaction" data-next>Next →</button></div>
+      </div>
+      <article class="fq-reading" aria-live="polite"><p class="fq-kicker">Answer</p><h2></h2><div data-answer></div></article>
+    </div>
+  </div>
+</div>
+</section>
+</div>
+<template data-qa="0"><div class="fq-answer"><p>The FRAT test (Folate Receptor Autoantibody Test) is a blood test that screens blocking and binding autoantibodies. These antibodies may affect how folate reaches the brain and cerebrospinal fluid (CSF).</p></div></template>
+<template data-qa="1"><div class="fq-answer"><p>If you are searching for FRAT test in Hyderabad, you can book Mr. Yoda's FRAT test and opt for a blood sample home collection. Or order a FRAT test kit if you are ordering from elsewhere in India.</p></div></template>
+<template data-qa="2"><div class="fq-answer"><p>A positive FRAT test may signal folate transport issues. These may be linked to developmental concerns. Consult your doctor to understand the risks and next steps.</p></div></template>
+<template data-qa="3"><div class="fq-answer"><p>Developmental delays, autism-related concerns, and certain pregnancy complications may need further evaluation. The FRAT test checks for antibodies that may affect folate transport, helping doctors guide the next steps.</p></div></template>
+<template data-qa="4"><div class="fq-answer"><p>The FRAT test is recommended for women facing fertility issues, pregnancy loss, or children with signs of autism or developmental delays.</p></div></template>
+<template data-qa="5"><div class="fq-answer"><p>The FRAT test is a specialized folate receptor antibody test. While widely used, FDA approval varies by region; check with your FRAT test lab.</p></div></template>
+<template data-qa="6"><div class="fq-answer"><p>You can order a FRAT test kit online from the Mr. Yoda website or mobile app.</p></div></template>
+<template data-qa="7"><div class="fq-answer"><p>The reports for FRAT IgG test are delivered by Mr. Yoda in 7 to 10 days.</p></div></template>
+<template data-qa="8"><div class="fq-answer"><p>A simple blood sample is taken to detect folate receptor autoantibodies affecting cellular folate uptake.</p></div></template>
+<template data-qa="9"><div class="fq-answer"><p>Mr. Yoda offers expert laboratory testing, transparent FRAT test pricing and convenient doorstep sample collection.</p></div></template>
+<template data-qa="10"><div class="fq-answer"><p>A FRAT test kit is used to collect blood samples for the folate receptor autoantibody test. Mr. Yoda offers Pan-India delivery of test kits.</p></div></template>
+<template data-qa="11"><div class="fq-answer"><p>Mr. Yoda typically delivers FRAT test reports within 7 to 10 days of sample collection.</p></div></template>
+<template data-qa="12"><div class="fq-answer"><p>No fasting is needed for a FRAT blood test. Follow any additional instructions provided by your doctor or phlebotomist before sample collection.</p></div></template>
+<template data-qa="13"><div class="fq-answer"><p>The FRAT test helps assess autism risk, infertility, neural defects and delays linked to folate receptor autoantibodies.</p></div></template>
+<template data-qa="14"><div class="fq-answer"><p>The FRAT test price varies depending on location and the lab. Mr. Yoda offers the FRAT IgG test ₹12,999/- onwards.</p></div></template>
+<template data-qa="15"><div class="fq-answer"><p>The FRAT test (Folate Receptor Autoantibody Test) checks antibodies blocking folate absorption, impacting brain and fetal development.</p></div></template>
+<template data-qa="16"><div class="fq-answer"><p>Women with fertility concerns, parents evaluating autism risk, or patients needing infertility blood tests for women should consider it.</p></div></template>
+<template data-qa="17"><div class="fq-answer"><p>The FRAT test in autism is supportive, not diagnostic. It helps identify folate-related risks in neurodevelopmental conditions.</p></div></template>
+<template data-qa="18"><div class="fq-answer"><p>A positive FRAT test indicates folate transport issues, requiring treatment to support brain function and pregnancy outcomes.</p></div></template>
+<template data-qa="19"><div class="fq-answer"><p>Mr. Yoda offers FRAT (Folate Receptor Autoantibody Test) IgG test for ₹12,999/-.</p></div></template>
+<template data-qa="20"><div class="fq-answer"><p>The FRAT blood test involves a simple blood draw, analyzed for folate receptor autoantibodies.</p></div></template>
+<template data-qa="21"><div class="fq-answer"><p>Yes, the FRAT test is a safe blood test used in children for autism and developmental risk evaluation.</p></div></template>
+<template data-qa="22"><div class="fq-answer"><p>Developmental delays, fertility issues, pregnancy loss or suspected folate deficiency may require a FRAT test.</p></div></template>
+<template data-qa="23"><div class="fq-answer"><p>Yes, low folate impacts brain growth. The folate receptor antibody test helps detect transport issues early.</p></div></template>
+<template data-qa="24"><div class="fq-answer"><p>The FRAT test checks folate antibodies affecting development in case of autism, pregnancy, and depression. Autism screening assesses behavior and development.</p></div></template>
+<template data-qa="25"><div class="fq-answer"><p>Mr. Yoda offers FRAT IgG test with both home sample collection and test kits.</p></div></template>
+<template data-qa="26"><div class="fq-answer"><p>They are immune proteins blocking folate transport. Detected via a folate receptor autoantibody test or FRAT test.</p></div></template>
+<template data-qa="27"><div class="fq-answer"><p>The FRAT test enables early detection of folate issues, supports fertility care and aids in FRAT test autism risk assessment.</p></div></template>
+<template data-qa="28"><div class="fq-answer"><p>The blood sample collection for the FRAT test is usually completed within 15-20 minutes.</p></div></template>
+<script>
+(() => {
+  const root = document.getElementById("frat-faq-samples");
+  const pageSize = 5;
+  const normalize = value => value.toLowerCase().trim();
+  const answers = new Map(Array.from(root.querySelectorAll("template[data-qa]"), t => [t.dataset.qa,t.content]));
+  for (const preview of root.querySelectorAll("[data-mode]")) {
+    const search = preview.querySelector("input");
+    const count = preview.querySelector(".fq-count");
+    const items = Array.from(preview.querySelectorAll("[data-item]"));
+    const searchIndex = items.map(item => normalize(item.textContent + " " + answers.get(item.dataset.item).textContent));
+    const empty = preview.querySelector(".fq-empty");
+    const pager = preview.querySelector(".fq-pager");
+    const previous = pager.querySelector("[data-prev]");
+    const next = pager.querySelector("[data-next]");
+    const position = pager.querySelector("span");
+    const reading = preview.querySelector(".fq-reading");
+    const topics = Array.from(preview.querySelectorAll("[data-topic]"));
+    let page = 0;
+    let topic = "-1";
+    let selected;
+
+    function showAnswer(item) {
+      if (!reading) return;
+      selected = item;
+      reading.hidden = !item;
+      for (const question of items) question.setAttribute("aria-pressed", String(question === item));
+      if (!item) return;
+      reading.querySelector("h2").textContent = item.firstChild.textContent.trim();
+      reading.querySelector("[data-answer]").replaceChildren(answers.get(item.dataset.item).cloneNode(true));
+    }
+
+    function render() {
+      const words = normalize(search.value).split(/\s+/).filter(Boolean);
+      const matches = items.filter((item,i) => (topic === "-1" || item.dataset.group === topic) && words.every(word => searchIndex[i].includes(word)));
+      const pages = Math.max(1, Math.ceil(matches.length / pageSize));
+      page = Math.min(page, pages - 1);
+      const visible = matches.slice(page * pageSize, (page + 1) * pageSize);
+      for (const item of items) item.hidden = !visible.includes(item);
+      count.textContent = matches.length + (matches.length === 1 ? " question" : " questions");
+      empty.hidden = matches.length > 0;
+      pager.hidden = pages < 2;
+      previous.disabled = page === 0;
+      next.disabled = page + 1 >= pages;
+      position.textContent = "Page " + (page + 1) + " of " + pages;
+      if (reading && !visible.includes(selected)) showAnswer(visible[0]);
+    }
+
+    search.addEventListener("input", () => { page = 0; render(); });
+    for (const button of topics) {
+      button.addEventListener("click", () => {
+        topic = button.dataset.topic;
+        for (const option of topics) option.setAttribute("aria-pressed", String(option === button));
+        page = 0;
+        render();
+      });
+    }
+    previous.addEventListener("click", () => { page -= 1; render(); });
+    next.addEventListener("click", () => { page += 1; render(); });
+    if (reading) {
+      for (const item of items) item.addEventListener("click", () => {
+        showAnswer(item);
+        if (window.matchMedia("(max-width:620px)").matches) reading.scrollIntoView({ block:"nearest" });
+      });
+    }
+    render();
+    if (globalThis.Tweak) {
+      const state = { radius:preview.dataset.mode === "editorial" ? 16 : 12 };
+      const tweak = new Tweak({ container:preview,onChange:() => preview.style.setProperty("--radius",state.radius + "px") });
+      tweak.addSlider(state,"radius",{label:"Corner radius",min:3,max:26,unit:"px"});
+    }
+  }
+})();
+</script>
+</div>

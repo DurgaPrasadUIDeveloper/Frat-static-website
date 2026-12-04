@@ -4,6 +4,7 @@
  *   Close with the X button, the Escape key, or a click on the dark backdrop.
  *   Visiting index.html#book also opens it.
  * The submit is a demo (no backend yet): replace submitForm() with a real request.
+ * After a successful submit the visitor is sent to the thank-you page (THANK_YOU_URL below).
  * Include this file after gsap and layout.js on every page that has booking links.
  */
 (function () {
@@ -64,16 +65,6 @@
                       class="btn btn--block">Submit</button>
             </form>
           </div>
-
-          <div data-bk-view="done" hidden class="py-8 text-center">
-            <svg class="mx-auto" width="72" height="72" viewBox="0 0 72 72" fill="none" aria-hidden="true">
-              <circle data-bk-ring cx="36" cy="36" r="33" stroke="#9b3913" stroke-width="4" />
-              <path data-bk-tick d="M21 37l10 10 20-22" stroke="#9b3913" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" />
-            </svg>
-            <h2 class="mt-5 text-2xl font-bold text-brand-900">Thank you!</h2>
-            <p class="mx-auto mt-2 max-w-sm text-sm leading-relaxed">We will contact you shortly to confirm your home sample pickup.</p>
-            <button type="button" data-bk-close class="btn mt-7">Close</button>
-          </div>
         </div>
       </div>
     </div>`;
@@ -84,8 +75,7 @@
   const card = modal.querySelector('[data-bk-card]');
   const form = modal.querySelector('[data-bk-form]');
   const submitBtn = modal.querySelector('[data-bk-submit]');
-  const formView = modal.querySelector('[data-bk-view="form"]');
-  const doneView = modal.querySelector('[data-bk-view="done"]');
+  const THANK_YOU_URL = 'thank-you.html';
 
   let isOpen = false;
   let busy = false;
@@ -111,9 +101,6 @@
     submitBtn.disabled = false;
     submitBtn.textContent = 'Submit';
     busy = false;
-    doneView.hidden = true;
-    formView.hidden = false;
-    gsap.set([formView, doneView], { clearProps: 'opacity,visibility,transform' });
   }
 
   function open(trigger) {
@@ -150,7 +137,7 @@
   function close() {
     if (!isOpen) return;
     isOpen = false;
-    gsap.killTweensOf([overlay, card, formView, doneView]);
+    gsap.killTweensOf([overlay, card]);
     const tl = gsap.timeline({
       onComplete: () => {
         modal.hidden = true;
@@ -272,29 +259,20 @@
     busy = true;
     submitBtn.disabled = true;
     submitBtn.textContent = 'Submitting…';
-    await submitForm();
-    if (!isOpen) return;
+    try {
+      await submitForm();
+    } catch (err) {
+      // Request failed: keep the popup open so the visitor can try again
+      busy = false;
+      submitBtn.disabled = false;
+      submitBtn.textContent = 'Submit';
+      return;
+    }
+    window.location.assign(THANK_YOU_URL);
+  });
 
-    gsap.to(formView, {
-      autoAlpha: 0,
-      y: -10,
-      duration: 0.25 * speed,
-      ease: 'power2.in',
-      onComplete: () => {
-        formView.hidden = true;
-        doneView.hidden = false;
-        const ring = doneView.querySelector('[data-bk-ring]');
-        const tick = doneView.querySelector('[data-bk-tick]');
-        const rl = ring.getTotalLength();
-        const tl = tick.getTotalLength();
-        gsap.fromTo(doneView, { autoAlpha: 0, y: 14 }, { autoAlpha: 1, y: 0, duration: 0.45 * speed, ease: 'power3.out' });
-        if (!reduce) {
-          gsap.fromTo(ring, { strokeDasharray: rl, strokeDashoffset: rl }, { strokeDashoffset: 0, duration: 0.7, ease: 'power2.out' });
-          gsap.fromTo(tick, { strokeDasharray: tl, strokeDashoffset: tl }, { strokeDashoffset: 0, duration: 0.45, delay: 0.5, ease: 'power2.out' });
-        }
-        const closeBtn = doneView.querySelector('[data-bk-close]');
-        if (closeBtn) closeBtn.focus({ preventScroll: true });
-      },
-    });
+  // Coming back with the browser's Back button: start from a fresh form
+  window.addEventListener('pageshow', (e) => {
+    if (e.persisted && isOpen) resetForm();
   });
 })();

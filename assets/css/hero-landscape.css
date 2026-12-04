@@ -221,8 +221,7 @@ a.hero-landscape-perk--ghost:hover { background: #fffdf8; }
   color: #435513;
 }
 .hero-landscape-perk:focus-visible,
-.hb-submit:focus-visible,
-.hb-again:focus-visible {
+.hb-submit:focus-visible {
   outline: 3px solid var(--hero-olive);
   outline-offset: 3px;
 }
@@ -288,18 +287,6 @@ h2.hb-title {
   font-weight: 500;
 }
 .hb-submit:disabled { cursor: wait; opacity: .7; }
-.hb-done { padding-block: 26px 20px; text-align: center; outline: none; }
-.hb-done svg { margin-inline: auto; }
-.hb-done h2 { margin-top: 14px; color: var(--hero-ink); font-family: var(--hero-serif); font-size: 26px; font-weight: 600; letter-spacing: -.02em; }
-.hb-done p { max-width: 320px; margin: 8px auto 0; font-size: 14px; line-height: 1.6; }
-.hb-again {
-  margin-top: 20px;
-  padding: 12px 26px;
-  border-radius: 999px;
-  font: inherit;
-  font-size: 14.4px;
-  font-weight: 500;
-}
 .hero-booking [hidden] { display: none !important; }
 
 /* Keep the shared pill styling and narrow only the homepage header after the hero. */

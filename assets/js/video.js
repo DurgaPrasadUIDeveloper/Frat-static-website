@@ -96,7 +96,7 @@
         events: {
           onReady: function (e) {
             var f = e.target.getIframe();
-            f.setAttribute('title', 'What parents should know about autism');
+            f.setAttribute('title', 'What Every Parent MUST Know About Autism (Before It’s Too Late)');
             f.style.opacity = '0';
             e.target.playVideo();
             reveal();

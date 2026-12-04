@@ -1,0 +1,123 @@
+/*
+ * About Us page (about-us.html).
+ * "Who we are" reuses frat-about.css, the card sections reuse frat-evaluation.css (same cards, icons and eyebrows
+ * as the home page); this file only adds the small differences: spacing under the hero, three-column cards with
+ * a short description, the note, and the closing call-to-action panel.
+ */
+
+/* ---------- Who we are (frat-about) ---------- */
+/* On the home page this panel sits under the hero photo, so here it needs its own top space. */
+.frat-about.ab-about { padding-top: clamp(40px, 5vw, 84px); }
+
+/* ---------- What we offer / Who is this for (frat-evaluation) ---------- */
+.frat-evaluation.ab-section { padding-block: clamp(52px, 6.4vw, 104px); }
+.ab-head { max-width: 780px; margin-bottom: clamp(26px, 3vw, 46px); }
+.frat-evaluation .ab-head h2 { max-width: none; }
+
+.frat-evaluation-grid.ab-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(16px, 1.8vw, 28px); }
+@media (max-width: 899px) { .frat-evaluation-grid.ab-grid { grid-template-columns: minmax(0, 1fr); } }
+
+.ab-offer-photo {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+  background: var(--fe-tint);
+}
+
+/* Left-aligned card content */
+.fe-card .fe-card-body.ab-body {
+  align-items: flex-start;
+  flex-direction: column;
+  gap: 0;
+  padding: clamp(26px, 2.4vw, 38px) clamp(22px, 2.2vw, 34px) clamp(28px, 2.6vw, 40px);
+  text-align: left;
+}
+.fe-card .ab-body .fe-ico { margin-bottom: clamp(20px, 1.8vw, 28px); }
+.frat-evaluation .ab-body h3 {
+  max-width: none;
+  color: var(--fe-ink);
+  font-size: clamp(19px, 1.45vw, 22px);
+  line-height: 1.25;
+  letter-spacing: -.02em;
+  text-wrap: balance;
+}
+.ab-body p {
+  margin-top: 12px;
+  color: #5a4a3a;
+  font-size: clamp(15px, 1vw, 16px);
+  line-height: 1.65;
+}
+
+/* The "* not a routine screening test" note under the audience cards: small plain text, one line on desktop */
+.ab-note {
+  margin-top: clamp(22px, 2.4vw, 36px);
+  color: #3d3329;
+  container-type: inline-size;
+}
+.ab-note p {
+  font-size: 13px;
+  line-height: 1.5;
+}
+@media (min-width: 900px) {
+  .ab-note p {
+    white-space: nowrap;
+    /* scales with the width of the cards above it, so the sentence never wraps */
+    font-size: min(13.5px, 1.5cqw);
+  }
+}
+
+/* ---------- Closing call-to-action ---------- */
+.ab-cta {
+  --ab-cta-paper: #faf5ec;
+  --ab-cta-ink: #303821;
+  background: var(--ab-cta-paper);
+  color: var(--ab-cta-ink);
+  text-align: center;
+}
+.ab-cta-media,
+.ab-cta-media img {
+  display: block;
+}
+.ab-cta-media img {
+  width: 100%;
+  height: auto;
+  max-height: 350px;
+  object-fit: cover;
+  object-position: center 30%;
+}
+.ab-cta-inner {
+  max-width: 660px;
+  margin-inline: auto;
+  padding: clamp(28px, 5vw, 52px) clamp(16px, 4vw, 36px);
+}
+.ab-cta h2 { color: inherit; text-wrap: balance; }
+.ab-cta-text { margin: 18px auto 0; max-width: 600px; color: #40482f; font-size: clamp(16px, 1.15vw, 18px); line-height: 1.65; }
+.ab-cta-actions { display: flex; flex-wrap: wrap; justify-content: center; gap: 14px; margin-top: clamp(24px, 3vw, 34px); }
+.ab-cta-actions .btn { background-color: var(--ab-cta-ink); color: #fffdf8; }
+.ab-cta-actions .btn--ghost { background-color: transparent; color: var(--ab-cta-ink); border-color: #667815; }
+@media (min-width: 1100px) {
+  .ab-cta {
+    position: relative;
+    isolation: isolate;
+    display: grid;
+    grid-template-columns: minmax(0, 39%) minmax(0, 1fr);
+    align-items: center;
+    min-height: clamp(350px, 26vw, 560px);
+    padding: clamp(38px, 4.4vw, 90px) clamp(24px, 3vw, 72px);
+  }
+  .ab-cta-media {
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+  }
+  .ab-cta-media img {
+    height: 100%;
+    max-height: none;
+    object-position: left center;
+  }
+  .ab-cta-inner { padding: 0; }
+}
+@media (max-width: 519px) { .ab-cta-actions .btn { width: 100%; } }

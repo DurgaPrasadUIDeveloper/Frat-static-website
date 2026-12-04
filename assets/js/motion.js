@@ -152,7 +152,8 @@
     });
   });
 
-  if (document.querySelector('[data-cinematic-hero]')) {
+  // Sections scale in as they arrive: on the home page, and on any page whose <main> has data-section-scale
+  if (document.querySelector('[data-cinematic-hero], [data-section-scale]')) {
     gsap.matchMedia().add('(prefers-reduced-motion: no-preference)', () => {
       gsap.utils.toArray('main > section[id]:not(#top)').forEach((section) => {
         gsap.fromTo(section, { scale: 0.7, transformOrigin: '50% 0%' }, {
@@ -170,7 +171,10 @@
   }
 
   /* Late-loading images and fonts move trigger points: recalculate */
-  const refresh = () => ScrollTrigger.refresh();
+  const refresh = () => {
+    if (window.locomotiveScroll && window.locomotiveScroll.lenisInstance) window.locomotiveScroll.lenisInstance.resize(); // scroll length follows the new page height
+    ScrollTrigger.refresh();
+  };
   window.addEventListener('load', refresh);
   if (document.fonts && document.fonts.ready) document.fonts.ready.then(refresh);
 })();
