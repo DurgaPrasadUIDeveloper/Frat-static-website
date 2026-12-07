@@ -1,0 +1,65 @@
+/*
+ * Legal / policy pages (privacy-policy, terms-and-conditions, refund-policy, cancellation-policy, cookie-policy).
+ * One readable long-form document card (title, "last updated" chip and intro at the top, then the sections).
+ * Uses the site's own font, ink and rust colours.
+ *
+ * Markup:  <section class="bg-mint lg-section"><div class="lg-wrap"><article class="lg-doc">
+ *            <header class="lg-head"> h1.lg-title, p.lg-meta, p.lg-lead </header>
+ *            <section class="lg-sec"><h2>..</h2> p / ul </section> ...
+ *          </article></div></section>
+ */
+
+/* ---- Document ---- */
+/* the card is the first thing on the page, so the top padding clears the floating header */
+.lg-section { padding: clamp(92px, 7.6vw, 120px) 20px clamp(40px, 5vw, 84px); }
+.lg-wrap { width: 100%; max-width: 880px; margin-inline: auto; }
+.lg-doc {
+  padding: clamp(24px, 4.6vw, 60px);
+  border: 1px solid #eadfcb;
+  border-radius: clamp(22px, 2.4vw, 32px);
+  background: #fff;
+  box-shadow: 0 24px 56px -38px rgba(43, 33, 24, .3);
+}
+/* title block at the top of the card */
+.lg-doc .lg-title { color: #2b2118; font-size: clamp(30px, 3.6vw, 48px); line-height: 1.1; letter-spacing: -.035em; text-wrap: balance; }
+.lg-doc .lg-meta { display: inline-flex; margin-top: 18px; padding: 6px 14px; border: 1px solid #ecd9c3; border-radius: 999px; background: #fbf7ef; color: #5a4a3a; font-size: 14px; font-weight: 500; line-height: 1.4; }
+.lg-doc .lg-lead { margin-top: 20px; color: #4a3b2e; font-size: clamp(16.5px, 1.25vw, 18.5px); line-height: 1.65; }
+.lg-doc .lg-lead + .lg-lead { margin-top: 12px; }
+.lg-doc .lg-lead--strong { color: #2b2118; font-size: clamp(18px, 1.5vw, 21px); font-weight: 500; line-height: 1.45; letter-spacing: -.01em; }
+.lg-head + .lg-sec,
+.lg-sec + .lg-sec { margin-top: clamp(28px, 3.4vw, 44px); padding-top: clamp(28px, 3.4vw, 44px); border-top: 1px solid #efe5d4; }
+.lg-doc h2 {
+  color: #2b2118;
+  font-size: clamp(21px, 1.9vw, 27px);
+  line-height: 1.25;
+  letter-spacing: -.02em;
+  text-wrap: balance;
+  scroll-margin-top: 110px;
+}
+.lg-doc h3 {
+  margin-top: clamp(20px, 2.2vw, 28px);
+  color: #2b2118;
+  font-size: clamp(16.5px, 1.3vw, 19px);
+  font-weight: 600;
+  line-height: 1.4;
+  letter-spacing: -.01em;
+}
+.lg-doc h3 + p { margin-top: 8px; }
+.lg-doc p { margin-top: 14px; color: #4a3b2e; font-size: clamp(15.5px, 1.1vw, 17px); line-height: 1.75; }
+.lg-doc ul { display: grid; gap: 10px; margin: 14px 0 0; padding: 0; list-style: none; }
+.lg-doc li { position: relative; padding-left: 26px; color: #4a3b2e; font-size: clamp(15.5px, 1.1vw, 17px); line-height: 1.7; }
+.lg-doc li::before { position: absolute; top: .72em; left: 4px; width: 7px; height: 7px; border-radius: 50%; background: #c9511f; content: ""; }
+.lg-doc ul + p { margin-top: 18px; }
+.lg-doc strong { color: #2b2118; font-weight: 600; }
+.lg-doc a { color: #b03e10; text-decoration: underline; text-decoration-color: rgba(176, 62, 16, .35); text-underline-offset: 4px; transition: text-decoration-color .25s; }
+.lg-doc a:is(:hover, :focus-visible) { text-decoration-color: currentColor; }
+.lg-doc a:focus-visible { outline: 3px solid #e79a63; outline-offset: 3px; border-radius: 4px; }
+
+/* contact block */
+.lg-contact { margin-top: 18px; padding: clamp(18px, 2.4vw, 26px) clamp(18px, 2.8vw, 30px); border: 1px solid #ecdfca; border-radius: 20px; background: #fbf7ef; font-style: normal; }
+.lg-doc .lg-contact-name { margin: 0 0 12px; color: #2b2118; font-size: clamp(16px, 1.2vw, 18px); font-weight: 600; line-height: 1.4; }
+.lg-contact dl { display: grid; gap: 10px; margin: 0; }
+.lg-contact dl > div { display: grid; grid-template-columns: minmax(120px, 160px) minmax(0, 1fr); gap: 4px 16px; }
+.lg-contact dt { color: #75634e; font-size: 14px; font-weight: 500; line-height: 1.7; }
+.lg-contact dd { margin: 0; color: #2b2118; font-size: clamp(15.5px, 1.1vw, 17px); line-height: 1.7; overflow-wrap: anywhere; }
+@media (max-width: 519px) { .lg-contact dl > div { grid-template-columns: minmax(0, 1fr); gap: 0; } }

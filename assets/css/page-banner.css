@@ -7,7 +7,7 @@
  *   <section data-hero="banner" class="pb">
  *     <div class="wrap pb-inner">
  *       <div class="pb-copy"> nav.pb-crumbs, h1.pb-title, p.pb-lead, .pb-actions </div>
- *       <div class="pb-art" aria-hidden="true"><img ...></div>
+ *       <div class="pb-art" aria-hidden="true"><img ...></div>   (add pb-art--photo for a real photograph)
  *     </div>
  *   </section>
  */
@@ -82,9 +82,34 @@
   -webkit-mask-image: radial-gradient(closest-side, #000 52%, transparent 100%);
   mask-image: radial-gradient(closest-side, #000 52%, transparent 100%);
 }
+/* ---- Photo: a real photograph shown crisp in a rounded frame (no fade, no blend) ---- */
+.pb-art--photo {
+  width: min(100%, 600px);
+  aspect-ratio: 3 / 2;
+  overflow: hidden;
+  border-radius: clamp(20px, 2.1vw, 32px);
+  background: #f3dcc4;
+  box-shadow: 0 34px 60px -30px rgba(110, 58, 20, .5), 0 12px 24px -16px rgba(110, 58, 20, .28);
+}
+.pb-art--photo::after {
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .55);
+  content: "";
+  pointer-events: none;
+}
+.pb-art--photo img { mix-blend-mode: normal; -webkit-mask-image: none; mask-image: none; }
+/* a photograph needs a little more room than the soft illustration */
+@media (min-width: 768px) { .pb-inner:has(> .pb-art--photo) { grid-template-columns: minmax(0, 1.1fr) minmax(0, .9fr); } }
 @media (max-width: 767px) {
   .pb-inner { grid-template-columns: minmax(0, 1fr); min-height: 0; padding-bottom: 44px; }
   .pb-art { display: none; }
+}
+/* Phones: the soft illustrations are hidden, a real photograph is shown under the text */
+@media (max-width: 767px) {
+  .pb-art.pb-art--photo { display: block; width: 100%; justify-self: stretch; margin-top: 8px; }
+  .pb-inner:has(> .pb-art--photo) { padding-bottom: 32px; }
 }
 
 /* ---- Thank-you tick (animated) ---- */

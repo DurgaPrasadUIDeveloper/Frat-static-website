@@ -126,13 +126,14 @@
       { scale: 1, ease: 'none', scrollTrigger: { trigger: frame, start: 'top 98%', end: 'top 45%', scrub: 0.6 } });
   });
 
-  /* 6. FAQ: smooth open / close */
+  /* 6. FAQ: smooth open / close. The whole card is the click target: the question row, the card's padding and
+        (while closed) any blank part of it. Clicks inside an open answer are left alone so its text can be
+        selected and its links followed. */
   document.querySelectorAll('details[data-faq]').forEach((d) => {
     const summary = d.querySelector('summary');
     if (!summary) return;
     const body = () => Array.from(d.children).filter((c) => c !== summary);
-    summary.addEventListener('click', (e) => {
-      e.preventDefault();
+    const toggle = () => {
       const kids = body();
       gsap.killTweensOf(kids);
       if (!d.open) {
@@ -149,6 +150,13 @@
           onComplete: () => { d.open = false; gsap.set(kids, { clearProps: 'height,opacity,marginTop,overflow' }); },
         });
       }
+    };
+    summary.addEventListener('click', (e) => { e.preventDefault(); toggle(); });
+    d.addEventListener('click', (e) => {
+      if (e.target.closest('summary')) return;               // the question row has its own handler above
+      if (e.target.closest('a, button')) return;             // links and buttons inside an answer keep working
+      if (body().some((k) => k.contains(e.target))) return;  // text of the answer: leave it selectable
+      toggle();                                              // the card's own padding
     });
   });
 

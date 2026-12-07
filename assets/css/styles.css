@@ -14,9 +14,34 @@ details > summary {
 details > summary::-webkit-details-marker {
   display: none;
 }
-details[open] .chev {
-  transform: rotate(180deg);
+/* Chevron: a soft round badge with a drawn arrow (no text glyph); it turns upside down while the answer is open */
+/* the whole FAQ card is clickable (see motion.js); the answer text keeps the normal text cursor */
+details[data-faq] { cursor: pointer; }
+details[data-faq] > :not(summary) { cursor: auto; }
+details > summary .chev {
+  position: relative;
+  flex: none;
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  background: rgba(176, 62, 16, .09);
+  transition: transform .35s cubic-bezier(.22, .7, .3, 1), background-color .3s ease;
 }
+details > summary .chev::before {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 8px;
+  height: 8px;
+  border-right: 2px solid currentColor;
+  border-bottom: 2px solid currentColor;
+  border-radius: 1px;
+  content: "";
+  transform: translate(-50%, -68%) rotate(45deg);
+}
+details > summary:hover .chev,
+details[open] > summary .chev { background: rgba(176, 62, 16, .16); }
+details[open] > summary .chev { transform: rotate(180deg); }
 
 /* Keep anchored sections clear of the fixed header */
 section[id] {

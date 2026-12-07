@@ -6,17 +6,18 @@
   // On the home page links are in-page anchors; on inner pages they point back to index.html
   const base = document.getElementById('top') ? '' : 'index.html';
   // abs: the link is a page of its own, not a section of the home page
+  // hidden: kept here but not shown in the menu (set it to false, or delete it, once blog.html exists)
   const NAV = [
     { href: '#frat', label: 'FRAT Test' },
     { href: 'about-us.html', label: 'About Us', abs: true },
     { href: '#packages', label: 'Packages' },
     { href: '#faq', label: 'FAQ' },
-    { href: 'blog.html', label: 'Blog', abs: true },
+    { href: 'blog.html', label: 'Blog', abs: true, hidden: true },
     { href: 'contact-us.html', label: 'Contact Us', abs: true },
   ];
 
   const links = (cls) =>
-    NAV.map((n) => `<a href="${n.abs ? '' : base}${n.href}" class="${cls}">${n.label}</a>`).join('');
+    NAV.filter((n) => !n.hidden).map((n) => `<a href="${n.abs ? '' : base}${n.href}" class="${cls}">${n.label}</a>`).join('');
 
   const header = `
   <header id="site-header-bar" class="site-header fixed inset-x-0 top-0 z-50" data-over="true" data-tone="light">
@@ -63,11 +64,11 @@
     { label: 'FAQs', href: 'faq.html', abs: true },
   ];
   const FT_LEGAL = [
-    { label: 'Privacy Policy' },
-    { label: 'Terms and Conditions' },
-    { label: 'Refund Policy' },
-    { label: 'Cancellation Policy' },
-    { label: 'Cookie Policy' },
+    { label: 'Privacy Policy', href: 'privacy-policy.html', abs: true },
+    { label: 'Terms and Conditions', href: 'terms-and-conditions.html', abs: true },
+    { label: 'Refund Policy', href: 'refund-policy.html', abs: true },
+    { label: 'Cancellation Policy', href: 'cancellation-policy.html', abs: true },
+    { label: 'Cookie Policy', href: 'cookie-policy.html', abs: true },
   ];
   const ftList = (items) =>
     items
