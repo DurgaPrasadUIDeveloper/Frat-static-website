@@ -1,8 +1,9 @@
 /*
  * Contact Us form (contact-us.html).
- *   - Checks the fields in the browser, then sends the visitor to the thank-you page (THANK_YOU_URL).
- *   - The submit is a demo (no backend yet): replace submitForm() with a real request
- *     (fetch to your endpoint) and keep the redirect after it succeeds.
+ *   1. Checks the fields in the browser.
+ *   2. Sends the enquiry with form_type "contact_form" through FratForms.submit (assets/js/form-submit.js):
+ *      to the FRAT forms API, then as a row in the "Contact us form" tab of the Google Sheet.
+ *   3. On success sends the visitor to the thank-you page; on failure shows a message and lets them try again.
  */
 (function () {
   const form = document.querySelector('[data-ct-form]');
@@ -11,6 +12,7 @@
   const label = form.querySelector('[data-ct-label]');
   const THANK_YOU_URL = 'thank-you.html';
   const FIELDS = ['name', 'phone', 'email', 'city', 'topic'];
+  const errorBox = form.querySelector('[data-ct-error]');
   let busy = false;
 
   const errorFor = (name) => form.querySelector('[data-err="' + name + '"]');
@@ -52,19 +54,36 @@
     label.textContent = 'Submit Enquiry';
   }
 
-  // Replace this with a real request (fetch to your endpoint) when the backend is ready.
-  function submitForm() { return new Promise((resolve) => setTimeout(resolve, 800)); }
+  // What the API expects (see the curl example): the phone is the 10-digit number, help_type is the chosen option text.
+  function buildPayload() {
+    let phone = form.elements.phone.value.replace(/\D/g, '');
+    if (phone.length === 12 && phone.startsWith('91')) phone = phone.slice(2);
+    else if (phone.length === 11 && phone[0] === '0') phone = phone.slice(1);
+    const topic = form.elements.topic;
+    return {
+      form_type: 'contact_form',
+      full_name: form.elements.name.value.trim(),
+      phone_number: phone,
+      email: form.elements.email.value.trim(),
+      city: form.elements.city.value.trim(),
+      help_type: topic.options[topic.selectedIndex].text.trim(),
+      message: form.elements.message.value.trim(),
+    };
+  }
 
   form.addEventListener('submit', async (e) => {
     e.preventDefault();
     if (busy || !validate()) return;
+    if (form.elements.company && form.elements.company.value) { window.location.assign(THANK_YOU_URL); return; } // spam trap filled: pretend it worked
     busy = true;
+    if (errorBox) errorBox.hidden = true;
     submitBtn.disabled = true;
-    label.textContent = 'Submitting…';
-    try {
-      await submitForm();
-    } catch (err) {
-      resetButton(); // request failed: let the visitor try again
+    label.textContent = 'Submitting\u2026';
+    let ok = false;
+    try { ok = !!window.FratForms && await window.FratForms.submit(buildPayload()); } catch (err) { ok = false; }
+    if (!ok) {
+      resetButton(); // request failed: tell the visitor and let them try again
+      if (errorBox) { errorBox.hidden = false; errorBox.scrollIntoView({ block: 'nearest', behavior: 'smooth' }); }
       return;
     }
     window.location.assign(THANK_YOU_URL);
@@ -75,6 +94,7 @@
     if (!e.persisted) return;
     form.reset();
     clearErrors();
+    if (errorBox) errorBox.hidden = true;
     resetButton();
   });
 })();

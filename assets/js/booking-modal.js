@@ -3,9 +3,9 @@
  *   Any link that points to #book (for example href="#book" or "index.html#book") opens the popup.
  *   Close with the X button, the Escape key, or a click on the dark backdrop.
  *   Visiting index.html#book also opens it.
- * The submit is a demo (no backend yet): replace submitForm() with a real request.
- * After a successful submit the visitor is sent to the thank-you page (THANK_YOU_URL below).
- * Include this file after gsap and layout.js on every page that has booking links.
+ * Submit: sends form_type "home_collection_form" through FratForms.submit (assets/js/form-submit.js): to the FRAT forms API,
+ * then as a row in the "Call back form" tab of the Google Sheet. After a successful submit the visitor is sent to the thank-you page (THANK_YOU_URL below).
+ * Include this file after gsap, layout.js and form-submit.js on every page that has booking links.
  */
 (function () {
   if (!window.gsap) return;
@@ -22,7 +22,11 @@
     '#booking-modal .bk-input{width:100%;border:1px solid #cbd5e1;border-radius:14px;padding:12px 16px;background:#fff;transition:border-color .25s,box-shadow .25s}' +
     '#booking-modal .bk-input:focus{outline:none;border-color:#9b3913;box-shadow:0 0 0 4px #efe4d1}' +
     '#booking-modal .bk-input[aria-invalid="true"]{border-color:#b3261e;box-shadow:0 0 0 4px #f9dedc}' +
-    '#booking-modal .bk-err{margin-top:6px;font-size:13px;font-weight:500;color:#b3261e;min-height:0}';
+    '#booking-modal .bk-err{margin-top:6px;font-size:13px;font-weight:500;color:#b3261e;min-height:0}' +
+    '#booking-modal .bk-hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}' +
+    '#booking-modal .bk-form-error{padding:12px 16px;border:1px solid #efc3be;border-radius:12px;background:#fdf1ef;color:#8c2018;font-size:13px;font-weight:500;line-height:1.55}' +
+    '#booking-modal .bk-form-error[hidden]{display:none}' +
+    '#booking-modal .bk-form-error a{color:inherit;font-weight:600;text-decoration:underline}';
   document.head.appendChild(style);
 
   const field = (id, label, type, ph, extra) =>
@@ -61,6 +65,8 @@
                 </label>
                 <p class="bk-err" data-err="consent" hidden></p>
               </div>
+              <div class="bk-hp" aria-hidden="true"><label>Leave this field empty<input type="text" name="company" tabindex="-1" autocomplete="off" /></label></div>
+              <p class="bk-form-error" data-bk-error role="alert" hidden>Sorry, we couldn&rsquo;t send your request just now. Please try again, or call us on <a href="tel:+919135353535">+91 9135 353 535</a>.</p>
               <button type="submit" data-bk-submit
                       class="btn btn--block">Submit</button>
             </form>
@@ -75,6 +81,7 @@
   const card = modal.querySelector('[data-bk-card]');
   const form = modal.querySelector('[data-bk-form]');
   const submitBtn = modal.querySelector('[data-bk-submit]');
+  const errorBox = modal.querySelector('[data-bk-error]');
   const THANK_YOU_URL = 'thank-you.html';
 
   let isOpen = false;
@@ -98,6 +105,7 @@
   function resetForm() {
     form.reset();
     clearErrors();
+    errorBox.hidden = true;
     submitBtn.disabled = false;
     submitBtn.textContent = 'Submit';
     busy = false;
@@ -248,24 +256,39 @@
     if (e.target.name === 'consent' && e.target.checked) setError('consent', '');
   });
 
-  // Replace this with a real request (fetch to your endpoint) when the backend is ready.
-  function submitForm() {
-    return new Promise((resolve) => setTimeout(resolve, 800));
+  // The API takes the 10-digit number; the sheet also keeps whether the visitor ticked the consent box.
+  function buildPayload() {
+    let phone = form.elements.phone.value.replace(/\D/g, '');
+    if (phone.length === 12 && phone.startsWith('91')) phone = phone.slice(2);
+    else if (phone.length === 11 && phone[0] === '0') phone = phone.slice(1);
+    return {
+      form_type: 'home_collection_form',
+      full_name: form.elements.name.value.trim(),
+      phone_number: phone,
+      city: form.elements.city.value.trim(),
+    };
   }
 
   form.addEventListener('submit', async (e) => {
     e.preventDefault();
     if (busy || !validate()) return;
+    if (form.elements.company && form.elements.company.value) { window.location.assign(THANK_YOU_URL); return; } // spam trap filled: pretend it worked
     busy = true;
+    errorBox.hidden = true;
     submitBtn.disabled = true;
-    submitBtn.textContent = 'Submitting…';
+    submitBtn.textContent = 'Submitting\u2026';
+    let ok = false;
     try {
-      await submitForm();
+      ok = !!window.FratForms && (await window.FratForms.submit(buildPayload()));
     } catch (err) {
-      // Request failed: keep the popup open so the visitor can try again
+      ok = false;
+    }
+    if (!ok) {
+      // Request failed: keep the popup open and say so, so the visitor can try again
       busy = false;
       submitBtn.disabled = false;
       submitBtn.textContent = 'Submit';
+      errorBox.hidden = false;
       return;
     }
     window.location.assign(THANK_YOU_URL);

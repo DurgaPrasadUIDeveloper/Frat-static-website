@@ -1,7 +1,7 @@
 /*
  * Booking form shown directly in the homepage hero (#hero-book).
  *   - Same fields and checks as the "Book home collection" popup.
- *   - The submit is a demo (no backend yet): replace submitForm() with a real request.
+ *   - Submit: form_type "home_collection_form" -> FRAT forms API + "Call back form" tab (see assets/js/form-submit.js).
  *   - After a successful submit the visitor is sent to the thank-you page (THANK_YOU_URL below).
  *   - While the hero form is on screen, any "#book" link focuses it instead of opening the popup;
  *     further down the page those links still open the popup (assets/js/booking-modal.js).
@@ -48,23 +48,43 @@
     if (e.target.name === 'consent' && e.target.checked) setError('consent', '');
   });
 
-  /* ---------- Submit (demo) ---------- */
-  // Replace this with a real request (fetch to your endpoint) when the backend is ready.
-  function submitForm() { return new Promise((resolve) => setTimeout(resolve, 800)); }
+  /* ---------- Submit ---------- */
+  // Same request as the popup: form_type "home_collection_form" through FratForms.submit (assets/js/form-submit.js):
+  // to the FRAT forms API, then as a row in the "Call back form" tab of the Google Sheet.
+  const errorBox = card.querySelector('[data-hb-error]');
+
+  function buildPayload() {
+    let phone = form.elements.phone.value.replace(/\D/g, '');
+    if (phone.length === 12 && phone.startsWith('91')) phone = phone.slice(2);
+    else if (phone.length === 11 && phone[0] === '0') phone = phone.slice(1);
+    return {
+      form_type: 'home_collection_form',
+      full_name: form.elements.name.value.trim(),
+      phone_number: phone,
+      city: form.elements.city.value.trim(),
+    };
+  }
 
   form.addEventListener('submit', async (e) => {
     e.preventDefault();
     if (busy || !validate()) return;
+    if (form.elements.company && form.elements.company.value) { window.location.assign(THANK_YOU_URL); return; } // spam trap filled: pretend it worked
     busy = true;
+    if (errorBox) errorBox.hidden = true;
     submitBtn.disabled = true;
-    submitBtn.textContent = 'Submitting…';
+    submitBtn.textContent = 'Submitting\u2026';
+    let ok = false;
     try {
-      await submitForm();
+      ok = !!window.FratForms && (await window.FratForms.submit(buildPayload()));
     } catch (err) {
+      ok = false;
+    }
+    if (!ok) {
       // Request failed: let the visitor try again instead of leaving the page
       busy = false;
       submitBtn.disabled = false;
       submitBtn.textContent = 'Submit';
+      if (errorBox) errorBox.hidden = false;
       return;
     }
     window.location.assign(THANK_YOU_URL);
@@ -75,6 +95,7 @@
     if (!e.persisted) return;
     form.reset();
     clearErrors();
+    if (errorBox) errorBox.hidden = true;
     busy = false;
     submitBtn.disabled = false;
     submitBtn.textContent = 'Submit';

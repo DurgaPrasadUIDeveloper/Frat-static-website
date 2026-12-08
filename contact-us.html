@@ -143,6 +143,10 @@
           <label for="ct-message">Your Message</label>
           <textarea id="ct-message" name="message" rows="3" maxlength="1000" placeholder="Tell us a little more (optional)"></textarea>
         </div>
+        <div class="ct-hp" aria-hidden="true">
+          <label>Leave this field empty<input type="text" name="company" tabindex="-1" autocomplete="off" /></label>
+        </div>
+        <p class="ct-form-error" data-ct-error role="alert" hidden>Sorry, we couldn&rsquo;t send your enquiry just now. Please try again, or call us on <a href="tel:+919135353535">+91 9135 353 535</a> or email <a href="mailto:talktome@mryoda.com">talktome@mryoda.com</a>.</p>
             <div class="ct-actions">
               <button type="submit" class="btn" data-ct-submit><span data-ct-label>Submit Enquiry</span> <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10h12M11 5l5 5-5 5"/></svg></button>
             </div>
@@ -186,6 +190,7 @@
   <script src="assets/vendor/ScrollTrigger.min.js"></script>
   <script src="assets/vendor/locomotive-scroll.min.js"></script>
   <script src="assets/js/layout.js"></script>
+  <script src="assets/js/form-submit.js"></script>
   <script src="assets/js/booking-modal.js"></script>
   <script src="assets/js/main.js"></script>
   <script src="assets/js/motion.js"></script>
